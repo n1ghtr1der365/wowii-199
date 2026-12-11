@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 435" width="920" height="435">
+  <defs>
+    <linearGradient id="hdr3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="916" height="431" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="62" rx="14" fill="url(#hdr3)"/>
+  <rect x="2" y="44" width="916" height="20" fill="url(#hdr3)"/>
+  <text x="28" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#ffffff">
+    Obstruction Family G(m, k): Why Chv&#xE1;tal&#x2013;Erd&#x151;s Fails for All k &#x2265; 2
+  </text>
+  <text x="28" y="49" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#ffe4e6">
+    Shown: G(3, 2) on 11 vertices &#x2014; &#x03BA; = 2, tree = 4, but &#x03B1; = 5 (red independent set); in general &#x03B1;(G(m, k)) = m + k &#x2192; &#x221E;
+  </text>
+
+  <!-- Group boxes for P1, P2, P3 -->
+  <rect x="145" y="198" width="140" height="60" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="390" y="198" width="140" height="60" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <rect x="635" y="198" width="140" height="60" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+  <text x="155" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">P&#x2081;</text>
+  <text x="400" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">P&#x2082;</text>
+  <text x="645" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">P&#x2083;</text>
+
+  <!-- Edges -->
+  <line x1="340" y1="118" x2="175" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="340" y1="118" x2="255" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="340" y1="118" x2="420" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="340" y1="118" x2="500" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="340" y1="118" x2="665" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="340" y1="118" x2="745" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="580" y1="118" x2="175" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="580" y1="118" x2="255" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="580" y1="118" x2="420" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="580" y1="118" x2="500" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="580" y1="118" x2="665" y2="228" stroke="#cbd5e1" stroke-width="1.4"/><line x1="580" y1="118" x2="745" y2="228" stroke="#cbd5e1" stroke-width="1.4"/>
+  <path d="M 175 228 Q 297.5 256.0 420 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 175 228 Q 337.5 256.0 500 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 255 228 Q 337.5 256.0 420 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 255 228 Q 377.5 256.0 500 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 175 228 Q 420.0 280.0 665 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 175 228 Q 460.0 280.0 745 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 255 228 Q 460.0 280.0 665 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 255 228 Q 500.0 280.0 745 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 420 228 Q 542.5 256.0 665 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 420 228 Q 582.5 256.0 745 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 500 228 Q 582.5 256.0 665 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/><path d="M 500 228 Q 622.5 256.0 745 228" fill="none" stroke="#93c5fd" stroke-width="1.35" opacity="0.85"/>
+  <line x1="215" y1="326" x2="175" y2="228" stroke="#f43f5e" stroke-width="2.2"/><line x1="215" y1="326" x2="255" y2="228" stroke="#f43f5e" stroke-width="2.2"/><line x1="460" y1="326" x2="420" y2="228" stroke="#f43f5e" stroke-width="2.2"/><line x1="460" y1="326" x2="500" y2="228" stroke="#f43f5e" stroke-width="2.2"/><line x1="705" y1="326" x2="665" y2="228" stroke="#f43f5e" stroke-width="2.2"/><line x1="705" y1="326" x2="745" y2="228" stroke="#f43f5e" stroke-width="2.2"/>
+
+  <!-- z nodes (independent set, red) -->
+  <circle cx="340" cy="118" r="16" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+  <text x="340" y="123" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">z&#x2081;</text>
+  <circle cx="580" cy="118" r="16" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+  <text x="580" y="123" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">z&#x2082;</text>
+  <text x="460" y="96" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#9f1239">
+    k universal vertices Z (adjacent to all of P&#x2081; &#x222A; P&#x2082; &#x222A; P&#x2083;)
+  </text>
+
+  <!-- P nodes (complete m-partite K_k,...,k) -->
+  <circle cx="175" cy="228" r="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><circle cx="255" cy="228" r="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><circle cx="420" cy="228" r="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><circle cx="500" cy="228" r="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><circle cx="665" cy="228" r="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/><circle cx="745" cy="228" r="11" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+
+  <!-- c nodes (independent set, red) -->
+  <circle cx="215" cy="326" r="16" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+  <text x="215" y="331" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">c&#x2081;</text>
+  <circle cx="460" cy="326" r="16" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+  <text x="460" y="331" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">c&#x2082;</text>
+  <circle cx="705" cy="326" r="16" fill="#e11d48" stroke="#881337" stroke-width="2"/>
+  <text x="705" y="331" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">c&#x2083;</text>
+
+  <!-- Bottom Legend / Formula Bar -->
+  <rect x="28" y="366" width="864" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+  <circle cx="52" cy="390" r="7" fill="#e11d48"/>
+  <text x="68" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">
+    Independent set {z&#x2081;,&#x2026;,z&#x2096;, c&#x2081;,&#x2026;,c&#x2098;} has size m + k &#x2192; &#x221E;
+  </text>
+  <circle cx="420" cy="390" r="7" fill="#2563eb"/>
+  <text x="436" y="394" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">
+    Complete m-partite core K_{k,&#x2026;,k} forces &#x03BA; = k and tree = k + 2 (traceable)
+  </text>
+</svg>

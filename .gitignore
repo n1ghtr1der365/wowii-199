@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Lean 4 / Lake
+.lake/
+lake-packages/
+*.olean
+*.ilean
+*.trace
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local secrets / environment
+.env
+.env.*
+*.pem
+*.key

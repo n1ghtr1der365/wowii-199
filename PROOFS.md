@@ -1,0 +1,209 @@
+# Proofs & Structural Theorems for WOWII Conjecture 199
+
+**Conjecture (WOWII #199):** Let $G$ be a finite simple connected graph with $|V(G)| \ge 2$ and $\mathrm{tree}(G) \le \kappa(G) + 2$. Then $G$ has a Hamiltonian path.
+
+---
+
+## 1. The $\kappa(G) = 1$ Case
+
+**Theorem 1.** Every connected graph $G$ with $\mathrm{tree}(G) \le 3$ has a Hamiltonian path.
+
+**Proof.** $\mathrm{tree}(G) \le 3$ means $G$ is $(P_4, K_{1,3})$-free. We claim $\alpha(G) \le 2$. Suppose for contradiction $\{x, y, z\}$ is an independent set of size $3$. Since $G$ is connected and $P_4$-free, $\mathrm{diam}(G) \le 2$, so $x$ and $y$ share a common neighbor $u$. Since $G$ is $K_{1,3}$-free, $u \not\sim z$. Let $z - w - a$ be a shortest path from $z$ to $\{u, x, y\}$ (length $2$ since $\mathrm{diam}(G) \le 2$).
+- If $w$ is adjacent to both $x$ and $y$, then $\{w, x, y, z\}$ is an induced $K_{1,3}$.
+- Otherwise, by symmetry $w \not\sim y$: if $w \sim u$ then $z - w - u - y$ is an induced $P_4$; if $w \not\sim u$ then $w \sim x$ and $z - w - x - u$ is an induced $P_4$.
+
+In all cases we obtain an induced tree of order $4$, contradiction. Thus $\alpha(G) \le 2 = \kappa(G) + 1$, so by Chvátal–Erdős (1972) $G$ has a Hamiltonian path. $\square$
+
+---
+
+## 2. Scattering Bound $c(G - S) \le |S| + 1$ (No Cutset Bottlenecks)
+
+All three theorems below are stated for an independent set $A$ of size $r + 2$ with $N(A) \subseteq S$, and **extend verbatim to arbitrary components $D_1, \dots, D_{r+2}$ of $G - S$** (proving the traceability necessary condition $c(G - S) \le |S| + 1$, i.e. scattering number $s(G) \le 1$):
+- Replacing each $x \in A$ by a component $D_x$ of $G - S$ preserves $d_u := |\{x : N(u) \cap D_x \ne \emptyset\}| \le k + 1$ (pick one neighbor of $u$ in each $D_x$ for an induced star) and $|N_{\mathcal{D}}(u) \triangle N_{\mathcal{D}}(v)| \le k$ for $uv \in E(S)$ (induced double-star).
+- For Type 2 ($uv \notin E$, $D_0 \in N_{\mathcal{D}}(u) \cap N_{\mathcal{D}}(v)$), replacing $x \in D_0$ by a shortest path from $u$ to $v$ through $D_0$ only increases the tree order, preserving $|N_{\mathcal{D}}(u) \triangle N_{\mathcal{D}}(v)| \le k - 1$.
+- For Type 3 in Theorem 2b, maximality of $a$ and minimality of $b$ guarantee that the subpath of $Q$ between $x_a$ and $x_b$ never enters any component in $(N_{\mathcal{D}}(u) \setminus N_{\mathcal{D}}(x_a)) \cup (N_{\mathcal{D}}(v) \setminus N_{\mathcal{D}}(x_b))$.
+- In Theorem 2c, each component $D_j$ of $G - S$ either has $N(D_j) \subseteq Z$ or meets a unique $S'$-component $C_i$ of $G - Z$, and any shortest path $P_1$ from $S_i$ to $z$ entering $D \in \mathcal{D}_i$ must exit $D$ directly to $z$ (so $D \in N_{\mathcal{D}}(z)$ is excluded from the attached leaf set).
+
+### 2a. Clique-Cutset Scattering Bound (All $k \ge 1$)
+
+**Theorem 2.** Let $G$ be a $k$-connected graph with $\mathrm{tree}(G) \le k + 2$. There cannot exist a clique $S \subseteq V(G)$ of size $r$ and an independent set $A \subseteq V(G) \setminus S$ of size $r + 2$ with $N(A) \subseteq S$.
+
+**Proof.** Suppose such $(S, A)$ exists. Every $x \in A$ has $c_x := |N_S(x)| \ge k$, and every $u \in S$ has $d_u := |N_A(u)| \le k + 1$ (otherwise $\{u\} \cup N_A(u)$ is an induced star of order $\ge k + 3$). Counting edges between $S$ and $A$:
+$$(r + 2)k \le \sum_{x \in A} c_x = \sum_{u \in S} d_u \le r(k + 1) \implies r \ge 2k.$$
+The total degree slack is $\Delta = r(k + 1) - (r + 2)k = r - 2k$, so every $x \in A$ satisfies $k \le c_x \le k + \Delta = r - k$, whence $c_x(r - c_x) \ge k(r - k)$. Summing symmetric differences over all $\binom{r}{2}$ edges $uv$ in the clique $S$:
+$$\frac{1}{\binom{r}{2}} \sum_{u < v \in S} |N_A(u) \triangle N_A(v)| = \frac{1}{\binom{r}{2}} \sum_{x \in A} c_x(r - c_x) \ge \frac{2(r + 2)k(r - k)}{r(r - 1)}.$$
+Since $r \ge 2k$, we have $2(r - k) \ge r$, so the RHS is at least $k \cdot \frac{r + 2}{r - 1} > k$. Thus some edge $uv \in E(S)$ satisfies $|N_A(u) \triangle N_A(v)| \ge k + 1$, yielding an induced double-star $\{u, v\} \cup (N_A(u) \triangle N_A(v))$ of order $\ge k + 3$, contradiction. $\square$
+
+### 2b. Extension to Arbitrary Non-Clique Cutsets ($r \le 2k + 3$, All $k \ge 1$)
+
+**Theorem 2b.** Let $G$ be a $k$-connected graph ($k \ge 1$) with $\mathrm{tree}(G) \le k + 2$. There cannot exist **any** (not necessarily clique) vertex cut $S \subseteq V(G)$ of size $r \le 2k + 3$ and an independent set $A \subseteq V(G) \setminus S$ of size $r + 2$ with $N(A) \subseteq S$.
+
+**Proof.** As in Theorem 2, $r \ge 2k$, $\epsilon_u := k + 1 - d_u \ge 0$ satisfies $\sum_{u \in S} \epsilon_u \le r - 2k$, and $\sum_{u < v \in S} |N_A(u) \triangle N_A(v)| \ge (r + 2)k(r - k)$. Classify pairs $(u, v)$ in $S$:
+- **Type 1 ($uv \in E$):** $|N_A(u) \triangle N_A(v)| \le k$ (double-star).
+- **Type 2 ($uv \notin E$, $N_A(u) \cap N_A(v) \ne \emptyset$):** picking $x \in N_A(u) \cap N_A(v)$ gives an induced tree $\{u, v, x\} \cup (N_A(u) \triangle N_A(v))$, so $|N_A(u) \triangle N_A(v)| \le k - 1$.
+- **Type 3 ($uv \notin E$, $N_A(u) \cap N_A(v) = \emptyset$):** Let $Q$ be a shortest path in $G$ from $u$ to $v$, and let $u = x_0, x_1, \dots, x_p = v$ be its vertices in $S$. Every consecutive pair $(x_i, x_{i+1})$ satisfies $|N_A(x_i) \triangle N_A(x_{i+1})| \le k$. Let $a$ be the largest index with $N_A(x_a) \cap N_A(u) \ne \emptyset$. If $N_A(x_a) \cap N_A(v) \ne \emptyset$, summing the disjoint intersections of $N_A(x_a)$ with $N_A(u)$ and $N_A(v)$ yields $d_u + d_v \le 2k$. Otherwise let $b > a$ be the smallest index with $N_A(x_b) \cap N_A(v) \ne \emptyset$.
+  - If $b = a + 1$: letting $c = |N_A(x_a) \cap N_A(x_b)| \ge (d_{x_a} + d_{x_b} - k)/2$ (disjoint from $N_A(u) \cup N_A(v)$), the induced tree formed by the induced path $u - (y?) - x_a - \dots - x_b - (z?) - v$ (with $y \in N_A(u) \cap N_A(x_a)$, $z \in N_A(v) \cap N_A(x_b)$ if needed) plus private leaves $(N_A(u) \setminus N_A(x_a)) \cup (N_A(v) \setminus N_A(x_b))$ has order $\ge 4 + d_u + d_v - d_{x_a} - d_{x_b} + 2c \ge 4 + d_u + d_v - k$, forcing $d_u + d_v \le 2k - 2$.
+  - If $b \ge a + 2$: letting $c_1 = |N_A(x_a) \cap N_A(x_{a+1})|$ and $c_2 = |N_A(x_{b-1}) \cap N_A(x_b)|$ (disjoint from $N_A(u)$ and $N_A(v)$ respectively), the same induced tree has order $\ge 5 + d_u + d_v - k + \frac{1}{2}(\epsilon_{x_a} + \epsilon_{x_b} - \epsilon_{x_{a+1}} - \epsilon_{x_{b-1}})$. Since $r \le 2k + 3$, $\sum_{w \in S} \epsilon_w \le 3$, so $\epsilon_{x_{a+1}} + \epsilon_{x_{b-1}} \le 3$, giving $d_u + d_v \le 2k - 1$.
+
+Thus **every** Type-3 pair satisfies $d_u + d_v \le 2k$, i.e. $\epsilon_u + \epsilon_v \ge 2$, and contributes at most $+k$ above $k$ to $\sum |N_A(u) \triangle N_A(v)|$. Letting $m_1 = |\{u : \epsilon_u = 1\}|$ and $m_2 = |\{u : \epsilon_u \ge 2\}|$, we have $m_1 + 2m_2 \le r - 2k$, so the number of Type-3 pairs is at most $t_3 \le \binom{m_1}{2} + m_2(r - 1)$. As a convex function of $m_2 \in [0, (r-2k)/2]$, this is maximized at the endpoints:
+- At $m_2 = 0$: $\binom{r}{2} + \binom{r-2k}{2} = (r+2)(r-k) - \big((k+3)r - 2k^2 - 3k\big) \le (r+2)(r-k) - 3k$.
+- At $m_1 = 0$: $\binom{r}{2} + \frac{r-2k}{2}(r-1) = (r+2)(r-k) - 3(r - k) \le (r+2)(r-k) - 3k$.
+
+In both cases $\sum_{u < v} |N_A(u) \triangle N_A(v)| \le k\big(\binom{r}{2} + t_3\big) \le k(r+2)(r-k) - 3k^2 < (r+2)k(r-k)$, contradiction. $\square$
+
+### 2c. Full General-$k$ Scattering Bound (All $k \ge 1$, All Vertex Cuts $S$)
+
+**Theorem 2c (Full Scattering Bound).** Let $G$ be a $k$-connected finite simple graph ($k \ge 1$) with $\mathrm{tree}(G) \le k + 2$. Then for **every** vertex cut $S \subseteq V(G)$, the number of connected components of $G - S$ satisfies
+$$c(G - S) \le |S| + 1.$$
+(Equivalently, the scattering number satisfies $s(G) \le 1$, establishing the exact necessary cutset condition for traceability for all $k \ge 1$.)
+
+**Proof.** Suppose for contradiction that there exists a vertex cut $S \subseteq V(G)$ of size $r := |S|$ such that $G - S$ has at least $r + 2$ components, and let $\mathcal{D} = \{D_1, \dots, D_{r+2}\}$ be $r + 2$ distinct components of $G - S$. As in Theorem 2a/2b, $d_u := |N_{\mathcal{D}}(u)| \le k + 1$, $c_D := |N_S(D)| \ge k$, $r \ge 2k$, $\epsilon_u := k + 1 - d_u \ge 0$ satisfies $\sum_{u \in S} \epsilon_u \le r - 2k$, and $\sum_{u < v \in S} |N_{\mathcal{D}}(u) \triangle N_{\mathcal{D}}(v)| \ge (r + 2)k(r - k)$.
+
+Define the high-deficit set $Z := \{w \in S : d_w \le k - 1\}$ and $S' := S \setminus Z$ (every $u \in S'$ has $d_u \in \{k, k + 1\}$, i.e. $\epsilon_u \in \{0, 1\}$). Let $C_1, \dots, C_m$ be the connected components of $G - Z$ that intersect $S'$, and set $S_i := C_i \cap S'$, $\mathcal{D}_i := \{D \in \mathcal{D} : D \subseteq C_i\}$, and $Z_i := N_Z(C_i) = \{z \in Z : N(z) \cap C_i \ne \emptyset\}$. Since every $D \in \mathcal{D}$ with a neighbor in $S_i$ is connected in $G - Z$, we have $N_{\mathcal{D}}(u) \subseteq \mathcal{D}_i$ for all $u \in S_i$, and $\mathcal{D}_1, \dots, \mathcal{D}_m$ are pairwise disjoint.
+
+1. **$m \ge 2$:** If $m = 0$, then $S = Z$, giving $\sum_{u \in S} d_u \le r(k - 1) < (r + 2)k$, impossible. If $m = 1$, then $S' \subseteq C_1$, so every Type-3 pair $(u, v)$ in $S'$ ($uv \notin E$, $N_{\mathcal{D}}(u) \cap N_{\mathcal{D}}(v) = \emptyset$) has a shortest path $Q$ inside $C_1 \subseteq G - Z$ whose $S$-vertices $u = x_0, x_1, \dots, x_p = v$ all lie in $S'$ ($\epsilon_{x_l} \le 1$). Consecutive pairs $(x_l, x_{l+1})$ satisfy $|N_{\mathcal{D}}(x_l) \triangle N_{\mathcal{D}}(x_{l+1})| \le k$ (Type 1 if $x_l x_{l+1} \in E$, or shortest path through a single component $D^*$ of $G - S$ giving $\le k - 1$ otherwise), so $|N_{\mathcal{D}}(x_l) \cap N_{\mathcal{D}}(x_{l+1})| \ge k/2 > 0$, ensuring $1 \le a$ and $b \le p - 1$ in Theorem 2b's proof. Since $\epsilon_{x_{a+1}} + \epsilon_{x_{b-1}} \le 2$, Theorem 2b's induced-tree bound gives $d_u + d_v \le 2k$ ($\epsilon_u + \epsilon_v \ge 2$) for every Type-3 pair in $S'$. Counting all Type-3 pairs in $S$ (including those meeting $Z$) yields $t_3 \le \binom{m_1}{2} + m_2(r - 1)$, giving the exact $3k^2 > 0$ contradiction of Theorem 2b. Thus $m \ge 2$.
+
+2. **$Z_1, \dots, Z_m$ are pairwise disjoint:** Suppose $z \in Z_i \cap Z_j$ ($i \ne j$). Let $P_1$ be a shortest path in $C_i \cup \{z\}$ from $S_i$ to $z$ (starting at $u_1 \in S_i$), and $P_2$ a shortest path in $C_j \cup \{z\}$ from $S_j$ to $z$ (starting at $u_2 \in S_j$). By minimality of $P_1$, no vertex of $P_1 \setminus \{u_1\}$ lies in $S_i$; if $P_1$ has length $\ge 2$, all its internal vertices lie in a single component $D^*$ of $G - S$ adjacent to $z$, so no component in $N_{\mathcal{D}_i}(u_1) \setminus N_{\mathcal{D}}(z)$ has any edge to $P_1 \setminus \{u_1\}$ (and symmetrically for $P_2$). Thus $P_1 \cup P_2$ is an induced path of order $\ge 3$, and attaching one neighbor of $u_1$ in each $D \in N_{\mathcal{D}_i}(u_1) \setminus N_{\mathcal{D}}(z)$ and one neighbor of $u_2$ in each $D \in N_{\mathcal{D}_j}(u_2) \setminus N_{\mathcal{D}}(z)$ produces an induced tree of order at least
+   $$3 + d_{u_1} + d_{u_2} - d_z \ge 3 + 2k - (k - 1) = k + 4 > k + 2,$$
+   contradiction. Hence $Z_1, \dots, Z_m$ are pairwise disjoint (and non-empty since $G$ is connected).
+
+3. **Two Complementary Induced Trees on a Shortest Bridge $Q^*$:** Since $G$ is connected and $m \ge 2$, let $Q^* = z_1 - w_1 - \dots - w_s - z_2$ ($s \ge 0$) be a shortest path in $G$ between $Z_i$ and $Z_j$ over all $i \ne j$. By (2), $z_1 \ne z_2$ ($|V(Q^*)| = s + 2 \ge 2$). By minimality of $Q^*$, no internal vertex $w_1, \dots, w_s$ lies in $\bigcup_{l=1}^m Z_l$; nor can any $w_t$ lie in any $C_l$ (a maximal contiguous subpath of $w_1, \dots, w_s$ inside $C_l$ would have both boundary neighbors on $Q^*$ in $Z_l$, forcing $z_1, z_2 \in Z_l$, contradicting $i \ne j$). Hence no internal vertex of $Q^*$ has any neighbor in $C_i \cup C_j$.
+   - **Tree $T^*$:** Picking one neighbor of $z_1$ in each $D \in N_{\mathcal{D}_i}(z_1)$ and one neighbor of $z_2$ in each $D \in N_{\mathcal{D}_j}(z_2)$ and attaching them to $Q^*$ yields an induced tree $T^*$ of order
+     $$|V(T^*)| = (2 + s) + |N_{\mathcal{D}_i}(z_1)| + |N_{\mathcal{D}_j}(z_2)| \le k + 2.$$
+   - **Tree $T$:** Attaching shortest paths $P_1$ (from $u_1 \in S_i$ to $z_1$ in $C_i \cup \{z_1\}$) and $P_2$ (from $u_2 \in S_j$ to $z_2$ in $C_j \cup \{z_2\}$) yields an induced path $P_1 \cup Q^* \cup P_2$ of order $\ge 4 + s$. Attaching one neighbor of $u_1$ in each $D \in N_{\mathcal{D}_i}(u_1) \setminus N_{\mathcal{D}_i}(z_1)$ and one neighbor of $u_2$ in each $D \in N_{\mathcal{D}_j}(u_2) \setminus N_{\mathcal{D}_j}(z_2)$ yields an induced tree $T$ of order
+     $$|V(T)| \ge (4 + s) + \big(d_{u_1} - |N_{\mathcal{D}_i}(z_1)|\big) + \big(d_{u_2} - |N_{\mathcal{D}_j}(z_2)|\big) \ge (4 + s) + 2k - |N_{\mathcal{D}_i}(z_1)| - |N_{\mathcal{D}_j}(z_2)| \le k + 2.$$
+
+   Adding the two inequalities cancels $|N_{\mathcal{D}_i}(z_1)| + |N_{\mathcal{D}_j}(z_2)|$ and gives
+   $$(2 + s) + (4 + s) + 2k \le 2(k + 2) \implies 6 + 2s \le 4,$$
+   contradiction. $\square$
+
+### 2d. Weighted Clique-Cutset Bound (All $k \ge 2$)
+
+**Theorem 2d.** Let $G$ be a $k$-connected graph ($k \ge 2$) with $\mathrm{tree}(G) \le k + 2$. For **every** clique $S \subseteq V(G)$ and **every** independent set $A \subseteq V(G) \setminus S$:
+$$2|S| + e(A, V(G) \setminus S) \ge 2|A| - 2.$$
+*(When $e(A, V(G) \setminus S) = 0$, this recovers Theorem 2a; for split graphs $G = (K, I)$, it implies via Max-Flow Min-Cut that the bipartite graph $(K, I)$ always admits a degree-$\le 2$ subgraph $H$ covering $I$ with at most $2$ vertices of $I$ of degree $1$, and every longest path $P$ satisfies $K \subseteq V(P)$.)*
+
+**Proof.** Suppose for contradiction that $2r + e_{\mathrm{out}} \le 2a - 3$, where $r := |S|$, $a := |A|$, and $e_{\mathrm{out}} := e(A, V(G) \setminus S)$. Then $a - r \ge \lceil (e_{\mathrm{out}} + 3)/2 \rceil$. Counting edges between $S$ and $A$: $k a - e_{\mathrm{out}} \le e(S, A) \le r(k + 1)$, so $q := k(a - r) - e_{\mathrm{out}}$ satisfies $\Delta := r - q \ge 0$ and $r \ge q$.
+- For all $k \ge 2$ and $e_{\mathrm{out}} \ge 0$, direct check gives $q \ge 2k - 1$, with $q = 2k - 1$ only when $e_{\mathrm{out}} = 1$ (or $k = 2$ and $e_{\mathrm{out}}$ odd).
+- If $q \ge 2k$, then $r \ge 2k$ and every $x \in A$ has $c'_x := |N_S(x)| \le k + \Delta = k + r - q \le r - k$, so $\Sigma_S = \sum_{x \in A} c'_x(r - c'_x) \ge (kr + q)(r - k) \ge k(r + 2)(r - k) > k\binom{r}{2}$, contradicting the clique double-star bound $\Sigma_S \le k\binom{r}{2}$.
+- If $q = 2k - 1$, then $r \ge 2k - 1$ and $c'_x \le r - k + 1$ (achieved by at most one $x_0 \in A$, costing at most $r - 2k + 1$ below $k(r - k)$), giving $\Sigma_S \ge (kr + 2k - 1)(r - k) - (r - 2k + 1)$. Subtracting $k\binom{r}{2}$ yields a quadratic in $r$ whose value at $r = 2k - 1$ is $(2k - 1)(k - 1) > 0$ and whose derivative for $r \ge 2k - 1$ is $\ge k^2 + \frac{3}{2}k - 2 > 0$ for all $k \ge 2$, contradiction. $\square$
+
+### 2e. Two-Star Anti-Separation Lemma & Win Spanning-Tree Corollary (All $k \ge 1$)
+
+**Proposition 2e (Two-Star Anti-Separation).** Let $G$ be a connected graph with $\mathrm{tree}(G) \le k + 2$, and let $S_1 = \{u_1\} \cup A_1$ and $S_2 = \{u_2\} \cup A_2$ be two vertex-disjoint induced stars with no edges between $S_1$ and $S_2$ and $\mathrm{dist}_G(S_1, S_2) = d \ge 2$. Let $Q = x_1 - z_1 - w_1 - \dots - w_s - z_2 - x_2$ be a shortest path between $S_1$ and $S_2$ ($z_1 = z_2$ if $d = 2$). Then:
+$$|A_1| + |A_2| + \mathbf{1}_{z_1 \not\sim u_1} + \mathbf{1}_{z_2 \not\sim u_2} \le 2k + 4 - 2d \le 2k.$$
+*(Proof: Add the two complementary induced trees $T^* = Q_{\mathrm{int}} \cup N_{A_1}(z_1) \cup N_{A_2}(z_2)$ and $T = Q_{\mathrm{int}} \cup P_1 \cup P_2 \cup (A_1 \setminus N(z_1)) \cup (A_2 \setminus N(z_2))$ on $Q_{\mathrm{int}} := Q \setminus \{x_1, x_2\}$, cancelling $|N_{A_1}(z_1)| + |N_{A_2}(z_2)|$.)*
+
+**Corollary 2f (Spanning Tree with $\Delta(T) \le 3$, All $k \ge 1$).** Every $k$-connected graph $G$ with $\mathrm{tree}(G) \le k + 2$ has a spanning tree $T$ of maximum degree $\Delta(T) \le 3$. *(Immediate from Theorem 2c, $c(G - S) \le |S| + 1 \le |S| + 2$, via Win's Theorem (1989).)*
+
+**Proposition 2g (General-$k$ Star Radius Bound, All $k \ge 1$).** Let $G$ be a connected graph with $\mathrm{tree}(G) \le k + 2$ and let $T = \{u\} \cup A$ be any induced star $K_{1, s}$ ($1 \le s \le k + 1$). Every vertex $x \in V(G)$ lies at distance $D$ from $T$ satisfying
+$$2D + \mathbf{1}_{v \not\sim u} \le 2k + 3 - s,$$
+where $v \in N(T)$ is the entry vertex of a shortest path from $x$ to $T$. In particular, every saturated star ($s = k + 1$) has radius $D \le \lfloor (k + 2)/2 \rfloor$ (tight for all $k \ge 1$, recovering Theorem K3-C at $k = 3$). *(Proof: Add the two complementary induced trees $T'' = \{x_D, \dots, x_1\} \cup N_A(v)$ and $T' = \{x_D, \dots, x_1\} \cup P_u \cup (A \setminus N_A(v))$ on the shortest path $x_D - \dots - x_1(=v)$.)*
+
+---
+
+## 3. All Claw-Free Graphs & All Cographs (All $k \ge 1$)
+
+**Theorem 3a (All Claw-Free Graphs).** WOWII #199 holds for **every** finite simple connected claw-free ($K_{1,3}$-free) graph $G$ (in particular, for the line graph $L(H)$ of every multigraph $H$).
+
+**Proof.** In a claw-free graph, every induced tree is an induced path, so $\mathrm{tree}(G) \le k + 2$ is equivalent to $G$ being $(K_{1,3}, P_{k+3})$-free. Let $k := \kappa(G) \ge 1$:
+- **$k = 1$:** Connected $(K_{1,3}, P_4)$-free $\implies$ traceable by Theorem 1.
+- **$k = 2$:** $2$-connected $(K_{1,3}, P_5)$-free $\implies$ Hamiltonian (hence traceable) by Broersma–Veldman (1990) (every $2$-connected $(K_{1,3}, P_6)$-free graph is Hamiltonian).
+- **$3 \le k \le 6$:** Since $k + 3 \le 9 \le 11$, $G$ is $3$-connected and $(K_{1,3}, P_{11})$-free, hence Hamiltonian (and traceable) by Łuczak–Pfender (2004).
+- **$k \ge 7$:** Every $7$-connected claw-free graph is Hamiltonian (hence traceable) by Kaiser–Vrána (2012). $\square$
+
+**Theorem 3b (All Cographs / $P_4$-Free Graphs).** WOWII #199 holds for **every** finite simple connected $P_4$-free graph (cograph) $G$ for all $k \ge 1$.
+
+**Proof.** By standard induction on $|V(G)|$, the path-cover number $\pi(G)$ of any cograph $G$ equals $\max\big(1, \max_{S \subseteq V(G)} (c(G - S) - |S|)\big)$:
+- If $G = G_1 \sqcup G_2$, taking $S = S_1 \cup S_2$ gives $c(G - S) - |S| = \pi(G_1) + \pi(G_2) = \pi(G)$.
+- If $G = G_1 \vee G_2$ ($n_i := |V(G_i)|$), whenever $\pi(G_1) \le n_2 + 1$ and $\pi(G_2) \le n_1 + 1$, splitting paths into vertices as needed lets us interleave $G_1$ and $G_2$ into a single Hamiltonian path ($\pi(G) = 1$); otherwise WLOG $\pi(G_1) > n_2 + 1$, so interleaving $V(G_2)$ gives $\pi(G) \le \pi(G_1) - n_2$, while $S = S_1 \cup V(G_2)$ achieves $c(G - S) - |S| = \pi(G_1) - n_2$.
+
+By Theorem 2c, every connected graph with $\mathrm{tree}(G) \le \kappa(G) + 2$ satisfies $c(G - S) - |S| \le 1$ for all $S$, hence $\pi(G) = 1$, i.e. $G$ has a Hamiltonian path. $\square$
+
+---
+
+## 4. The $\kappa(G) = 2$ Case
+
+**Theorem 4.** Every $2$-connected $(P_5, K_{1,4}, \text{fork})$-free graph $G$ has a Hamiltonian path.
+
+**Proof Outline (Lemmas 1–3 human-proved; Lemmas 4–5 closed via Pósa rotation + SAT-verified finite cores):**
+
+Suppose $G$ has no Hamiltonian path. Let $P = v_1 - v_2 - \dots - v_\ell$ be a longest path and $C$ a component of $G - V(P)$. Let $N_P(C) = \{u_1 < \dots < u_t\}$ ($t \ge 2$). Standard longest-path properties give:
+- **Chvátal–Erdős:** $I^+ = \{v_1, u_1^+, \dots, u_t^+, w\}$ and $I^- = \{v_\ell, u_1^-, \dots, u_t^-, w\}$ are independent sets for any $w \in C$; also $v_1 v_\ell \notin E$.
+- **Skip-and-Splice (Lemma A):** If $u_i^- u_i^+ \in E$, then $u_i$ is non-adjacent to $v_1, v_\ell$, and $u_j^\pm$ ($j \ne i$).
+- **Skippable-Bridge (Lemma B):** If $x \in V(P) \setminus \{v_1, v_\ell\}$ satisfies $x^- x^+ \in E$, then $x$ has at most one neighbor in $I^+$ (and at most one in $I^-$).
+- **Crossover (Lemma C):** For any path edge $x - x^+$ on $P$, no pair in $I^+$ (or $I^-$) can attach to $(x, x^+)$ in the lengthening orientation.
+
+1. **Lemma 1 (Common Neighbor):** Any two $u_1, u_2 \in N_P(C)$ share a common neighbor $w \in C$.
+   *Proof:* Let $Q = u_1 - w_1 - \dots - w_q - u_2$ be a shortest path through $C$. Then $w_1 - \dots - w_q - u_2 - u_2^+$ is an induced path of $q + 2$ vertices, so $q \le 2$. If $q = 2$, fork-freeness on $\{u_1^-, u_1^+, u_1, w_1, w_2\}$ and $\{u_2^-, u_2^+, u_2, w_2, w_1\}$ forces $u_1^- u_1^+, u_2^- u_2^+ \in E$; Lemma A then gives $u_1 u_2^+, u_2 u_1^+ \notin E$; $P_5$-freeness on $\{u_1^+, u_1, w_1, w_2, u_2\}$ forces $u_1 u_2 \in E$; then $\{u_1^+, u_1, u_2, w_2, u_2^+\}$ is an induced fork, contradiction. Thus $q = 1$.
+
+2. **Lemma 2 (No Distant Attachment Edge):** $v_1 \not\sim u_j, u_j^-, u_j^+$ for all $j \ge 2$, and symmetrically $v_\ell \not\sim u_i, u_i^-, u_i^+$ for all $i \le t - 1$.
+   *Proof:* $v_1 \not\sim u_j^-$ because $v_\ell - \dots - u_j - w - u_1 - \dots - v_1 - u_j^- - \dots - u_1^+$ has length $\ell + 1$. If $v_1 \sim u_j$, Lemma A gives $u_j^- u_j^+ \notin E$, so $\{u_j, u_j^-, u_j^+, v_1, w\}$ is an induced $K_{1,4}$, contradiction.
+
+3. **Lemma 3 (Two-Sided Length-3 Shortest Paths):** Since $G - u_1$ and $G - u_t$ are connected, $P_5$-freeness + Lemma 2 yield shortest paths $R_1 = v_1 - r_1 - u_j - w$ ($j \ge 2$) and $R_2 = v_\ell - r_2 - u_i - w$ ($i \le t - 1$). Fork-freeness on $\{v_1, r_1, u_j, w, u_j^\pm\}$ forces $r_1 \sim u_j^-, u_j^+$, so $r_1 \in V(P) \setminus \{v_1, v_\ell\}$ (else splice $r_1$ between $u_j$ and $u_j^+$). Lemma B forces $r_1^- r_1^+ \notin E$; fork-freeness on $\{r_1^-, r_1^+, r_1, u_j, w\}$ forces $u_j \sim r_1^-$ or $r_1^+$ (since $w \sim r_1^\pm$ violates Chvátal–Erdős / Lemma 2). Symmetrically for $r_2$.
+
+4. **Lemma 4 (Case A: $r_1 = r_2 = r$):**
+   - If $i < j$ with $j < t$ or $i > 1$: $\{r, v_1, v_\ell, u_i^+, u_j^+\}$ (or $I^-$) is an induced $K_{1,4}$.
+   - If $i = 1, j = t$: 1-line Hamiltonian-cycle-of-$P$ non-edges ($r^- \not\sim v_\ell$, $r^+ \not\sim v_1$) + `C_cross` render the 12-vertex core UNSAT across all positions of $r$ (`left`, `mid`, `right`).
+   - If $i = j$ ($1 < m < t$): the 11-vertex core (including $u_1, u_1^+$) is UNSAT across all positions (`L`, `R`).
+
+5. **Lemma 5 (Case B: $r_1 \ne r_2$, $v_1 \not\sim r_2$, $v_\ell \not\sim r_1$):**
+   - $r_1 \sim r_2$ is forced (1-line $P_5$ if $i = j$; UNSAT in 22 tree clauses on the 11-vertex core if $i < j$).
+   - **Subcase B1 ($v_1 \sim u_1$ or $v_\ell \sim u_t$):** Verified UNSAT across all 12 orderings of $(r_1, r_2)$ without Pósa rotation.
+   - **Non-circular Corollary:** For *every* longest path $P'$ with $w \notin V(P')$, neither endpoint of $P'$ is adjacent to *any* vertex of $N_P(w)$.
+   - **Subcase B2 ($v_1 \not\sim u_1$ and $v_\ell \not\sim u_t$):** Pósa rotation on $v_1 \sim r_1$ (new endpoint $r_1^-$) and $v_\ell \sim r_2$ (new endpoint $r_2^+$) forces $r_1^-, r_2^+ \not\sim N_P(w)$ by the Corollary. All 12 orderings for $i < j$ and all 6 orderings for $i = j$ are UNSAT (verified in [`verify_k2_complete.py`](verify_k2_complete.py) and [`verify_k2_degeneracies.py`](verify_k2_degeneracies.py)). $\square$
+
+---
+
+## 5. General-$k$ Longest-Path Invariant & Obstruction Family
+
+### 5a. General-$k$ Longest-Path Invariants (All $k \ge 1$)
+
+**Proposition 5a (Path-Edge Common-Neighbor Cap — Full $I^+$, All $k \ge 1$).** Let $G$ be a $k$-connected non-traceable graph with $\mathrm{tree}(G) \le k + 2$, let $P = v_1 - \dots - v_\ell$ be a longest path, $C$ a component of $G - V(P)$, $N_P(C) = \{u_1 < \dots < u_t\}$ ($t \ge k$), $w \in C$, and $I^+ := \{v_1, u_1^+, \dots, u_t^+, w\}$ ($|I^+| = t + 2 \ge k + 2$). Then for **every** path edge $x - x^+$ on $P$ with $x, x^+ \notin I^+$:
+$$\big|N(x) \cap N(x^+) \cap I^+\big| \le 1, \qquad \text{and hence} \qquad \big|N(x) \cap I^+\big| + \big|N(x^+) \cap I^+\big| \le k + 2.$$
+
+**Proof.** $w$ cannot be adjacent to both $x$ and $x^+$. No two distinct $u_i^+, u_j^+$ can both be adjacent to both $x$ and $x^+$ (Crossover Lemma C). Nor can $v_1$ and $u_i^+$ both be adjacent to both $x$ and $x^+$: if $x < x^+ < u_i^+$, then $v_\ell - \dots - u_i^+ - x - x^- - \dots - v_1 - x^+ - \dots - u_i - w$ has length $\ell + 1$; if $u_i^+ < x < x^+$, then $w - u_i - u_i^- - \dots - v_1 - x - x^- - \dots - u_i^+ - x^+ - \dots - v_\ell$ has length $\ell + 1$. Thus $|N(x) \cap N(x^+) \cap I^+| \le 1$. Applying the induced double-star bound to $\{x, x^+\} \cup ((N(x) \triangle N(x^+)) \cap I^+)$ gives $|N(x) \cap I^+| + |N(x^+) \cap I^+| \le k + 2$. $\square$
+
+**Proposition 5b (Shortest Bridge Through $C$, All $k \ge 1$).** Under the same hypotheses, for any two attachments $u_1 < u_2$ in $N_P(C)$, a shortest path $Q = u_1 - w_1 - \dots - w_q - u_2$ through $C$ satisfies **$q \le k - 1$** (in particular, $q = 1$ for $k = 2$, recovering Lemma 1 in 3 lines).
+
+**Proof.** Suppose $q \ge k$. Truncating $Q$ to $w_1 - \dots - w_k - u_2 - u_2^+$ gives an induced path of order $k + 2$. Adding $u_2^-$ forces $u_2^- u_2^+ \in E$ (since $u_2^- \not\sim w_1, \dots, w_k$). By Chvátal–Erdős, $u_1^+ u_2^+ \notin E$, so $u_1^+ \ne u_2^-$; hence Skip-and-Splice (Lemma A) gives $u_2 \not\sim u_1^+$. Then $u_1^+ - u_1 - w_1 - \dots - w_k - u_2$ is an induced path of order $k + 3$, contradiction. $\square$
+
+**Proposition 5c (Adjacent-Skip Swap Lemma, All $k \ge 1$).** If $x, x^+$ are consecutive internal vertices on $P$ that are both skippable ($x^- x^+ \in E$ and $x x^{++} \in E$), then $|N(\{x, x^+\}) \cap I^+_0| \le 1$.
+
+**Proof.** By Lemma B, each of $x, x^+$ has at most one neighbor in $I^+_0$. Suppose $a \in N(x) \cap I^+_0$ and $b \in N(x^+) \cap I^+_0$ with $a \ne b$. If $a, b \in \{u_1^+, \dots, u_t^+\}$, one orientation is a lengthening crossover on $P$, and the reverse orientation becomes a lengthening crossover after swapping $x$ and $x^+$ along $x^- - x^+ - x - x^{++}$. If $a = w$ ($x = u_i$), then $x^+ = u_i^+ \in I^+_0$ cannot be adjacent to $b \in I^+_0$. If $b = w$ ($x^+ = u_i$, $x = u_i^-$) and $a = u_j^+$ ($j \ne i$), then $x^- - u_i$ gives a path of length $\ell + 1$ via $u_i - w - u_j$ and $u_j^+ - u_i^- - u_i^+$. $\square$
+
+### 5b. Obstruction to Chvátal–Erdős Reduction ($G(m, k)$, All $k \ge 2$)
+
+For every $k \ge 2$ and $m \ge 2$, define $G(m, k)$ on $(k + 1)m + k$ vertices:
+- $m$ independent $k$-sets $P_1, \dots, P_m$ forming the complete $m$-partite graph $K_{k,\dots,k}$,
+- $m$ private vertices $c_1, \dots, c_m$ with $N(c_i) = P_i$,
+- $k$ vertices $z_1, \dots, z_k$ with $N(z_j) = P_1 \cup \dots \cup P_m$.
+
+Then $\kappa(G(m, k)) = k$, $\mathrm{tree}(G(m, k)) = k + 2$, and $\alpha(G(m, k)) = m + k \to \infty$ (all traceable). Thus no bound of the form $\alpha(G) \le f(\mathrm{tree}(G))$ can prove WOWII #199 for any $k \ge 2$. Proposition 5a shows why $G(m, k)$-style universal vertices cannot appear along a longest path of a non-traceable graph (in $G(m, k)$, every edge in $G - I$ shares $k$ neighbors in $I$, giving degree sum $2k + 2$ rather than $\le k + 2$).
+
+---
+
+## 6. Partial Progress on the $\kappa(G) = 3$ Case *(Incomplete — Open)*
+
+Let $G$ be a $3$-connected non-traceable graph with $\mathrm{tree}(G) \le 5$ (forbidding all six $6$-vertex trees: $P_6, K_{1,5}, S_{3,1}, S_{2,2}, B_{3,2}, T_{1,2,2}$), $P = v_1 - \dots - v_\ell$ a longest path, $C$ a component of $G - V(P)$, and $N_P(C) = \{u_1 < \dots < u_t\}$ ($t \ge 3$). Whenever $v_1 \sim u_j$ ($j \ge 2$), $S := \{u_j, u_j^-, u_j^+, v_1, w\}$ ($w \in N_C(u_j)$) is a **saturated** induced $K_{1,4}$ (order $5 = \mathrm{tree}(G)$).
+
+1. **Lemma K3-1 (Universal $C$-Attachment & Clique $C$, 4 lines):** If $v_1 \sim u_j$ ($j \ge 2$), then $u_j$ is adjacent to every vertex of $C$ (else $S \cup \{x\}$ is an induced $S_{3,1}$) and $C$ is a clique (else $\{u_j, u_j^-, u_j^+, v_1, w_1, w_2\}$ is an induced $K_{1,5}$).
+2. **Theorem K3-A (Right-Bridge Locking Lemma):** If $v_1 \sim u_j$ ($j \ge 2$), then for every $i \ge 2$ with $i \notin \{j - 1, j\}$, $u_i^- \not\sim u_i^+$, $N(u_i^+) \cap S_i = \emptyset$, and $u_i^- \sim u_j, u_j^+$, $u_i \sim u_j^+$; for $i = 1$ ($j \ge 3$), $u_1^- \not\sim u_1^+, u_j^+$, $N(u_1^+) \cap S_1 = \emptyset$, and $u_1^- \sim u_j, v_1$.
+3. **Theorem K3-C (Radius-2 Domination of Saturated $K_{1,4}$, 6 lines):** For any induced $K_{1,4} = \{u, a, b, c, w\}$ centered at $u$ in a graph with $\mathrm{tree}(G) \le 5$ and any induced subgraph $H \subseteq G - \{w\}$ containing $\{u, a, b, c\}$ with $N_H(w) \subseteq \{u\}$, every vertex in the component of $\{u, a, b, c\}$ in $H$ lies at **distance $\le 2$** from $\{u, a, b, c\}$ in $H$ (a shortest path of length $\ge 3$ forces $S_{3,1}$ or $B_{3,2}$).
+4. **Lemma K3-5 (No Simultaneous Middle Attachments, 12 lines):** It is impossible to have $v_1 \sim u_j$ and $v_\ell \sim u_m$ for any two middle attachments $2 \le j, m \le t - 1$ ($j = m$ gives $K_{1,5}$; $j < m$ and $m < j$ force $S_{2,2}$ if $u_j \sim u_m$ and $B_{3,2}$ if $u_j \not\sim u_m$).
+5. **Theorem K3-B (No Middle Distant Attachment, $k = 3$):** For every $2 \le j \le t - 1$,
+   $$v_1 \not\sim u_j \quad \text{and} \quad v_\ell \not\sim u_j.$$
+   *Proof:* Assuming $v_1 \sim u_j$, Lemma K3-5 gives $N(v_\ell) \cap (S \cup C) = \emptyset$. Taking a shortest path $Q$ from $v_\ell$ to $S \cup C$ in $G - \{u_1, u_t\}$ ($3$-connectivity), the last vertex $r$ before $S \cup C$ cannot be any middle $u_m$ (forces $S_{3,1}, B_{3,2},$ or $P_6$), so Theorem K3-C forces $v_\ell \sim r$ with $r \in V(P) \setminus \{v_1, v_\ell\}$. Exhaustive backtracking over all $16$ degeneracy combinations and both $w \sim u_1, w \not\sim u_1$ yields $0$ surviving configurations across all $4$ segments. $\square$
+6. **Theorem K3-L2 (Full $k = 3$ No-Distant-Attachment Lemma):** For **every** $3$-connected non-traceable graph with $\mathrm{tree}(G) \le 5$, every longest path $P$, and every component $C$ of $G - V(P)$ with $N_P(C) = \{u_1 < \dots < u_t\}$ ($t \ge 3$):
+   $$v_1 \not\sim u_j, u_j^-, u_j^+ \quad (\forall j \ge 2) \qquad \text{and} \qquad v_\ell \not\sim u_i, u_i^-, u_i^+ \quad (\forall i \le t - 1).$$
+   *Proof (closing $v_1 \sim u_t$):* By Theorem K3-B on $P$ and on the Pósa-rotated path $P' = u_t^- \dots v_1 - u_t - u_t^+ \dots v_\ell$, we have $v_1, v_\ell \not\sim u_m$ ($2 \le m \le t - 1$) and $u_t^-, v_\ell \not\sim u_i$ ($1 \le i \le t - 2$). Take $w \in N_C(u_1)$ (so $w \sim u_t$ by Lemma K3-1) and $S = \{u_t, u_t^-, u_t^+, v_1, w\}$. By Theorem K3-A ($i = 1$), $N(u_1^+) \cap (S \cup C) = \emptyset$. Take a shortest path $Q$ from $u_1^+$ to $S \cup C$ in $G - \{u_1, u_{t-1}\}$ ($3$-connectivity), with last vertex $r$ before $S \cup C$:
+   - $r$ cannot be any $u_m$ ($2 \le m \le t - 2$): Theorem K3-A gives $u_m^- \sim u_t^+$, so $u_1^+ \not\sim u_m$ (else $v_\ell \dots u_t^+ - u_m^- \dots u_1^+ - u_m \dots u_t^- - u_t - v_1 \dots u_1 - w$ has length $\ell + 1$), forcing $\ge 2$ vertices before $u_m$ and the same $S_{3,1}/B_{3,2}/P_6$ contradiction as Theorem K3-B.
+   - Thus $r \notin C \cup N_P(C)$, so Theorem K3-C forces $r \sim u_1^+$, $r \in V(P) \setminus \{v_1, v_\ell\}$, $r^-, r^+ \notin N_P(C)$, and $r^- \not\sim r^+$ (Lemma B). Exhaustive backtracking over all $16$ degeneracy combinations (non-degenerate `0/247` across all 4 segments, and `0` survivors in all 15 degenerate cases) completes the proof. $\square$
+7. **Strong Theorem K3-L4 (No Common Neighbor of $v_1, v_\ell$ Adjacent to $N_P(C)$, Non-Degenerate Core):** For any $r \in V(P) \setminus \{v_1, v_\ell\}$ with $v_1 \sim r \sim v_\ell$ (forcing $r^- \not\sim r^+$ and $r^- \not\sim v_\ell, r^+ \not\sim v_1$ via Pósa rotations $P_1, P_2$), exhaustive backtracking over both $q = 1$ and $q = 2$ yields **$0$ solutions** for $r \sim u_m$ (any middle $2 \le m \le t - 1$), $r \sim u_1, u_t$, and $r \sim u_t$ alone. Thus **no common neighbor of $v_1$ and $v_\ell$ can be adjacent to any vertex of $N_P(C)$**.
+   - **Consequence:** For length-3 shortest paths $R_1 = v_1 - r_1 - u_j - w_1$ ($j \ge 3$) and $R_2 = v_\ell - r_2 - u_i - w_2$ ($i \le t - 2$), **$r_1 \ne r_2$, $v_\ell \not\sim r_1$, and $v_1 \not\sim r_2$ are forced**.
+   - **Non-Circular Corollary K3-L4b:** Applying Strong Theorem K3-L4 to the Pósa-rotated longest paths $P_1$ (endpoints $r_1^-, v_\ell$) and $P_2$ (endpoints $v_1, r_2^+$) forces **$r_1^- \not\sim r_2$ and $r_2^+ \not\sim r_1$**.
+   - **Case B ($r_1 \ne r_2$, $p_1 = p_2 = 1$):** $r_1 \sim r_2$ is forced (1-line E-tree $T_{1,2,2}$ on $\{v_1, r_1, u_m, r_2, v_\ell, w\}$ when $u_i = u_j = u_m$; $0$ solutions with $r_1 \not\sim r_2$ for $u_i \ne u_j$ with $q = 2$, both middle, or $i = 1, j = t$ with $v_1 \not\sim u_1, v_\ell \not\sim u_t$). Moreover, **$r_1 < r_2$ is universally forced** across all of Case B ($0$ survivors for all $3/3$ orderings with $r_2 < r_1$ when $u_i = u_j$, and all $12/12$ orderings with $r_2 < r_1$ when $u_i \ne u_j$). For $u_i \ne u_j$ (both middle) with $q = 2$, **all $24/24$ orderings are completely killed ($0$ survivors)** once $u_i^+, u_j^+$ are placed. For $u_i = u_j = u_m$, **5 of 6 orderings are completely killed** (`r1 < r2 < um` and `um < r1 < r2` yield $0$ survivors upon placing the second $3$-connectivity bridge $r'_1$ with $(r'_1)^-$ on $P$), leaving only `r1 < um < r2` ($q = 1$), where every $r \in B_1 := N(v_1) \cap N(u_m)$ satisfies **$r < u_m$**, every $s \in B_2 := N(v_\ell) \cap N(u_m)$ satisfies **$u_m < s$**, and **$B_1$ and $B_2$ are completely joined** (forming a complete-join bridge core $B_1 \cup B_2 \cup \{u_m\}$ separating $v_1, v_\ell, C$).
+8. **Lemma K3-P2 & Theorem K3-P5Dom (Length-4 Bridge $p = 2$, Saturated $P_5$):**
+   - If a shortest path $R_1 = v_1 - r_1 - r_2 - u_j - w$ ($j \ge 3$) in $G - \{u_1, u_2\}$ has length $4$, then $R_1$ is a saturated $P_5$, forcing **$u_j$ universal to $C$** and **$C$ a clique** (else $B_{3,2}$ on $\{v_1, r_1, r_2, u_j, w_1, w_2\}$).
+   - **Radius-2 Domination of Saturated $P_5$ (3-line pure human proof):** In any graph with $\mathrm{tree}(G) \le 5$, no vertex lies at distance $\ge 3$ from any induced $P_5$ (even if the entry vertex $s$ sees all of $P_5$, $\{z, w, s, x_1, x_3, x_5\}$ is an induced $6$-tree). Hence $\mathrm{dist}(v_\ell, R_1) \in \{1, 2\}$, and when $\mathrm{dist}(v_\ell, R_1) = 2$ via $v_\ell - s_1 - R_1$, minimality + Theorem K3-L2 + Strong K3-L4 leave **only two possibilities**: $N_{R_1}(s_1) = \{r_1, r_2\}$ or $N_{R_1}(s_1) = \{r_2, u_j\}$.
+   - **Collapse of $p = 2$:** Across all $6$ orderings of $(r_1, r_2, u_j)$, the **entire $\mathrm{dist}(v_\ell, R_1) = 1$ case** (both $j < t$ and $j = t$) is **completely killed ($0$ survivors)**, forcing **$\mathrm{dist}(v_\ell, R_1) = 2$**; **both boundary cases** ($r_2 = v_\ell$ and $r_2 \in C' \ne C$) are **100% killed ($0$ survivors across all subcases)**; the **entire `dist2_via_core` case** is **completely killed ($0$ survivors)**; **4 of 6 orderings in `dist2_external`** (`r2 < uj < r1`, `uj < r2 < r1`, `r2 < r1 < uj`, `uj < r1 < r2`) are **completely killed ($0$ survivors)**; and the final two orderings (`r1 < uj < r2`: $2$ graphs; `r1 < r2 < uj`: $7$ graphs) collapse to **only $9$ total graphs across the entire $p = 2$ universe**, **all $9/9$** having BOTH `{r_1}` (separating `{v_1, r_1^-}`) and `{s_1}` (separating `{v_\ell}`) as $1$-cuts before applying $3$-connectivity.
