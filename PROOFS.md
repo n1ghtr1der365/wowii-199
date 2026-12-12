@@ -284,6 +284,16 @@ Now we rule out $a = 7$ and $a = 6$:
 
 Thus $a \in \{4, 5\}$, giving (1) and (2). For (3), since $e_s \le 1$ everywhere, Proposition 5e(2) forces $e(A_u, s) \ge 2$ for every singleton $s \in B \cap N(C_1)$ and every $u \in A$. If $a = 5$ ($R(u) \le 4$) had $2$ singletons $s_1, s_2$ in $N(C_1)$, or $a = 4$ ($R(u) \le 6$) had $3$ singletons $s_1, s_2, s_3$ in $N(C_1)$, they would exhaust $R(u)$ for every $u \in A$, forcing $e_s = 0$ everywhere and $e(A_u, B_s) = 0$ on the mandatory non-singleton gap $B_s$ touching $C_1$ (as $|N(C_1)| \ge 4$); the min-distance vertex $z_1$ with $|N(z_1) \cap A_u| \ge 3$ then pushes $R(u)$ or $R(z_1)$ strictly above $4$ (for $a = 5$) or $6$ (for $a = 4$), contradiction. $\square$
 
+**Proposition 5h (All-or-Nothing Non-Singleton Gap Dichotomy, All $k \ge 3$).** Under the hypotheses of Proposition 5e (arbitrary non-traceable graph with $\kappa(G) = k \ge 3$, $\mathrm{tree}(G) \le k + 2$, and independent $X$), let $B_s \in B$ be **any** non-singleton gap ($|B_s| \ge 2$) with deficit $e_s \in \{0, 1\}$ (which at $k = 4$ holds for **every** non-singleton gap in the entire graph by Theorem 5g). Then **either**:
+- **(Type HIT):** $e(A_v, B_s) \ge \lceil (k + 2 - e_s)/2 \rceil$ for **every** $v \in A$, **or**
+- **(Type MISS):** $e(A_v, B_s) = 0$ for **every** $v \in A$ (so $N(B_s) \cap X$ is completely disjoint from $X_A := \bigcup_{v \in A} A_v$, and the min-distance vertex $z_1$ of Proposition 5f(2) must lie strictly in $B$).
+
+In particular, at $k = 4$ with $a = 5$, there is at most **one** Type HIT non-singleton gap in the entire graph, and it cannot coexist with any singleton gap touching $C_1$ ($3 + 2 = 5 > 4$).
+
+**Proof.** Suppose $e(A_u, B_s) \ge 1$ for some $u \in A$, and write $L_s := N(B_s) \cap X$. By Proposition 5f(1), $|L_s \cap A_u| \ge \lceil (k + 2 - e_s)/2 \rceil$. For any other $v \in A$, Proposition 5d(2) gives $|A_u \cap A_v| \ge \lceil (k + 2)/2 \rceil$. Since both $L_s \cap A_u$ and $A_u \cap A_v$ lie inside the $(k + 1)$-set $A_u$ and $e_s \in \{0, 1\}$,
+$$|L_s \cap A_v| \ge |L_s \cap A_u \cap A_v| \ge \lceil (k + 2 - e_s)/2 \rceil + \lceil (k + 2)/2 \rceil - (k + 1) \ge (k + 2) - (k + 1) = 1.$$
+Thus $e(A_v, B_s) \ge 1$, so Proposition 5f(1) forces $e(A_v, B_s) \ge \lceil (k + 2 - e_s)/2 \rceil$ for every $v \in A$. In the Type MISS case, if $z_1 \in A$ then minimality of $\mathrm{dist}(S_u, T_s)$ forces $|R_{\mathrm{int}}| = 1$ so $z_1$ sees $V(Q)$, contradicting Proposition 5f(1) since $e(A_{z_1}, B_s) = 0$. $\square$
+
 ---
 
 ## 6. Partial Progress on the $\kappa(G) = 3$ Case *(Incomplete — Open)*
