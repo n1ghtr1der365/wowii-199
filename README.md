@@ -65,7 +65,7 @@ Combined with Win's Theorem (1989), Theorem 2c immediately yields **Corollary 2f
 | **Theorem 3f — All Cocomparability Graphs** *(incl. all interval, permutation, trapezoid, co-bipartite)* | **All $k \ge 1$** | Pure human (4-line $G + z$ 1-toughness via Thm 2c + Deogun–Kratsch–Steiner 1997) | [`PROOFS.md` §3](PROOFS.md#3-all-claw-free-graphs--all-cographs-all-k-ge-1) |
 | **Theorem 3g — All Planar & Projective-Planar Graphs** | **All $k \ge 1$** | Pure human (Thms 1, 4 + Torcivia $\kappa = 3$ + Tutte 1956 / Thomas–Yu 1994) | [`PROOFS.md` §3](PROOFS.md#3-all-claw-free-graphs--all-cographs-all-k-ge-1) |
 | **Theorem 4 ($\kappa = 2$)** | All 2-connected $(P_5, K_{1,4}, \text{fork})$-free graphs | Human Lemmas 1–3 + Pósa rotation + SAT-verified finite cores | [`PROOFS.md` §4](PROOFS.md#4-the-kappag--2-case) |
-| **Props 5a–5e** (Path-edge cap, $C$-bridge, skip swap, saturated-gap overlap, universal row bound & singleton-contact cost $\ge 2$) | All $k \ge 1$ (5d–5e: $k \ge 3$) | Pure human longest-path & Pósa-rotation lemmas | [`PROOFS.md` §5](PROOFS.md#5a-path-edge-common-neighbor-cap-all-k-ge-1) |
+| **Props 5a–5f** (Path-edge cap, $C$-bridge, skip swap, saturated-gap overlap, universal row bound, singleton & non-singleton gap cost $\ge \lceil (k+2)/2 \rceil$) | All $k \ge 1$ (5d–5f: $k \ge 3$) | Pure human longest-path & Pósa-rotation lemmas | [`PROOFS.md` §5](PROOFS.md#5a-path-edge-common-neighbor-cap-all-k-ge-1) |
 | **$\kappa = 3$ Partial Reductions** *(incomplete)* | 3-connected $\mathrm{tree} \le 5$ graphs | Full Lemma 2 (all 16 degeneracies), Strong Lemma 4, Case B ($r_1 < r_2$ universal; $u_i \ne u_j, q=2$ closed 0/24), $p=2$ reduced to 9 1-cut graphs | [`PROOFS.md` §6](PROOFS.md#6-partial-progress-on-the-kappag--3-case-incomplete--open) |
 
 ---
