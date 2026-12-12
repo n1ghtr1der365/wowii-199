@@ -162,6 +162,10 @@ By Theorem 2c, every connected graph with $\mathrm{tree}(G) \le \kappa(G) + 2$ s
 $$c(G^+ - S') = c(G - S) \le |S| + 1 = |S'|.$$
 Hence $G^+$ is $1$-tough. By Deogun–Kratsch–Steiner (*Discrete Mathematics* 170, 1997, "1-Tough cocomparability graphs are Hamiltonian"), $G^+$ has a Hamiltonian cycle; deleting $z$ yields a Hamiltonian path of $G$. *(This also confirms Remark `lem:cl-cocomp` of Torcivia's paper.)* $\square$
 
+**Theorem 3g (All Planar and Projective-Planar Graphs, All $k \ge 1$).** Every finite simple connected planar or projective-planar graph $G$ with $|V(G)| \ge 2$ and $\mathrm{tree}(G) - 2 \le \kappa(G)$ has a Hamiltonian path.
+
+**Proof.** For $\kappa(G) \le 3$, apply Theorems 1 and 4 (for $\kappa \le 2$) and David Torcivia's $\kappa = 3$ theorem ([`davidtorcivia/conjecture-199`](https://github.com/davidtorcivia/conjecture-199)). For $\kappa(G) \ge 4$, every $4$-connected planar graph is Hamiltonian by Tutte (1956), and every $4$-connected projective-planar graph is Hamiltonian by Thomas–Yu (1994). $\square$
+
 ---
 
 ## 4. The $\kappa(G) = 2$ Case
@@ -236,9 +240,9 @@ Combining Torcivia's spanning cover theorem ($k \ge 3$), `jakobschw17`'s gap-cou
 **Proof.** (1) Follows from $k|X| \le \sum_B e(X, B) \le k(|X| - 1) + h$. (2) If $u_i \sim u_j$, the double star on $u_i u_j$ with independent leaves $(N(u_i) \cap X) \triangle (N(u_j) \cap X)$ has order $2 + 2(k + 1 - c) \le k + 2$, giving $c \ge \lceil (k + 2)/2 \rceil$. If $u_i \not\sim u_j$, then $N(u_i) \cap N(u_j) \cap X \ne \emptyset$ (else the disjoint stars $\{u_i\} \cup (N(u_i) \cap X)$ and $\{u_j\} \cup (N(u_j) \cap X)$ at distance $d \ge 2$ violate Proposition 2e: $2k + 2 \le 2k$); picking $x \in N(u_i) \cap N(u_j) \cap X$, the induced tree on $\{u_i, x, u_j\} \cup ((N(u_i) \cap X) \triangle (N(u_j) \cap X))$ has order $3 + 2(k + 1 - c) \le k + 2$, giving $c \ge \lceil (k + 3)/2 \rceil$. (3) Since $w \not\sim u_i$ and $w \not\sim X$, $\{w, p, u_i\} \cup ((N(u_i) \cap X) \setminus N(p))$ is an induced tree of order $3 + (k + 1) - |N(p) \cap N(u_i) \cap X| \le k + 2$, giving $|N(p) \cap N(u_i) \cap X| \ge 2$. $\square$
 
 **Proposition 5e (Universal Row Bound, Singleton-Contact Cost, and Saturated-Gap Cap, All $k \ge 3$).** Under the hypotheses of Proposition 5d (arbitrary non-traceable graph with $\kappa(G) = k \ge 3$, $\mathrm{tree}(G) \le k + 2$, and independent $X$), let $A := U$ ($a := |A|$) be the saturated singleton gaps, $B$ the remaining gaps, and $e_s := k - e(X, s) \ge 0$ ($s \in B$). Then for every $u \in A$ (writing $A_u := N(u) \cap X$):
-1. **(General-$k$ Row Inequality):**
-   $$(a - 1)\lceil k / 2 \rceil + \sum_{s \in B} \big(e(A_u, s) + e_s\big) \le k^2 - k.$$
-   In particular, $k \le a \le 2k - 1$ for even $k \ge 4$, $a \le 2k - 3$ for odd $k \ge 5$, and $a \le 4$ for $k = 3$.
+1. **(General-$k$ Row Inequality & Even-$k$ Non-Edge Sharpening):**
+   $$(a - 1)\lceil k / 2 \rceil + \mathbf{1}_{k\text{ even}}\,\bar{d}_A(u) + \sum_{s \in B} \big(e(A_u, s) + e_s\big) \le k^2 - k,$$
+   where $\bar{d}_A(u) := |\{v \in A \setminus \{u\} : u \not\sim v\}|$. In particular, $k \le a \le 2k - 1$ for even $k \ge 4$, $a \le 2k - 3$ for odd $k \ge 5$, and $a \le 4$ for $k = 3$.
 2. **(Universal Singleton-Contact Cost $\ge 2$):** Every singleton gap $s \in B$ that has a neighbor $w \in V(C_1)$ satisfies
    $$e(A_u, s) + e_s \ge 2.$$
 3. **(Mandatory Non-Singleton $C_1$-Contact for $k \in \{3, 4, 5\}$):** For $k \in \{3, 4, 5\}$, $N(C_1)$ cannot consist solely of singleton gaps (since $(k - 1)\lceil k/2 \rceil + 2k > k^2 - k$: $10 > 6$, $14 > 12$, $22 > 20$ respectively).
