@@ -156,6 +156,12 @@ By Theorem 2c, every connected graph with $\mathrm{tree}(G) \le \kappa(G) + 2$ s
    - If $B = \{u\}$ (singleton): $u$ lies between two distinct components of $G[X]$ on $P$, giving neighbors $x, y \in X$ with $x \not\sim y$ (so $\{x, u, y\}$ is an induced $P_3$). Since $G$ is $(P_3 + K_3)$-free, $u$ has a neighbor $w \in T_3 \subseteq V(C_1)$. Picking one neighbor in $H_j$ per $j \in \mathcal{H}(u)$ plus $w$ yields an induced star $K_{1, |\mathcal{H}(u)| + 1}$, so $|\mathcal{H}(u)| \le k$.
    By $k$-connectivity and Lemma 3e-0 ($r_j = 0$), every $H_j$ hits $d_{\mathrm{int}}(H_j) = n_j \ge k$ distinct intervals, giving $kq \le \sum_{j=1}^q n_j = \sum_B |\mathcal{H}(B)| \le km = k(q - 1)$, contradiction. $\square$
 
+**Theorem 3f (All Cocomparability Graphs — Including All Interval, Permutation, Trapezoid, and Co-Bipartite Graphs, All $k \ge 1$).** Every finite simple connected cocomparability graph $G$ with $|V(G)| \ge 2$ and $\mathrm{tree}(G) - 2 \le \kappa(G)$ has a Hamiltonian path.
+
+**Proof.** Form $G^+ := G + z$ by adding a new universal vertex $z$ adjacent to every vertex of $G$. Since $\overline{G^+} = \overline{G} \sqcup \{z\}$ is obtained from the comparability graph $\overline{G}$ by adding an isolated vertex, $\overline{G^+}$ remains transitively orientable, so $G^+$ is a cocomparability graph on $|V(G)| + 1 \ge 3$ vertices. Every vertex cut $S'$ of $G^+$ must contain $z$ (since $z$ is universal), so writing $S' = S \cup \{z\}$ with $S \subseteq V(G)$, Theorem 2c (`scattering_bound`) yields
+$$c(G^+ - S') = c(G - S) \le |S| + 1 = |S'|.$$
+Hence $G^+$ is $1$-tough. By Deogun–Kratsch–Steiner (*Discrete Mathematics* 170, 1997, "1-Tough cocomparability graphs are Hamiltonian"), $G^+$ has a Hamiltonian cycle; deleting $z$ yields a Hamiltonian path of $G$. *(This also confirms Remark `lem:cl-cocomp` of Torcivia's paper.)* $\square$
+
 ---
 
 ## 4. The $\kappa(G) = 2$ Case
