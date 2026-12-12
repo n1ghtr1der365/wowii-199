@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" width="920" height="500">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" width="920" height="530">
   <defs>
     <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
       <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
@@ -13,8 +13,7 @@
     </linearGradient>
   </defs>
 
-  <!-- Card background (light card for both light & dark GitHub themes) -->
-  <rect x="2" y="2" width="916" height="496" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="2" y="2" width="916" height="526" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
 
   <!-- Top Header Banner -->
   <rect x="2" y="2" width="916" height="66" rx="14" fill="url(#headerGrad)"/>
@@ -23,7 +22,7 @@
     WOWII Conjecture 199: Proved Territory vs. Remaining Open Core
   </text>
   <text x="28" y="52" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#cbd5e1">
-    Universe: finite simple connected graphs G with |V(G)| &#x2265; 2 and tree(G) &#x2212; 2 &#x2264; &#x03BA;(G)
+    Combined frontier across n1ghtr1der365/wowii-199, @jakobschw17/wowii-199-split &amp; David Torcivia
   </text>
 
   <!-- Universal All-k Invariants Strip -->
@@ -31,83 +30,86 @@
   <rect x="38" y="96" width="128" height="22" rx="11" fill="#059669"/>
   <text x="102" y="111" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">ALL k &#x2265; 1 (PROVED)</text>
   <text x="178" y="112" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#064e3b">
-    Universal Structural Invariants Holding for Every Candidate Graph
+    Universal Invariants Holding for Every Candidate Graph
   </text>
-  <text x="38" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#065f46">
-    &#x2022; Scattering bound c(G &#x2212; S) &#x2264; |S| + 1  [Thm 2c &#x2014; Lean 4]    &#x2022; Spanning tree &#x0394;(T) &#x2264; 3  [Cor 2f]    &#x2022; Clique-cutset 2|S| + e(A, V&#x2216;S) &#x2265; 2|A|&#x2212;2  [Thm 2d]
+  <text x="38" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#065f46">
+    &#x2022; Scattering c(G &#x2212; S) &#x2264; |S| + 1 [Thm 2c &#x2014; Lean 4]   &#x2022; &#x0394;(T) &#x2264; 3 spanning tree [Cor 2f]   &#x2022; Chordal r&#x2C7C; = 0 [Lem 3e-0]   &#x2022; Indep-X row &amp; gap bounds [5d&#x2013;5g]
   </text>
 
-  <!-- Left Column: Solved Graph Classes -->
+  <!-- Left Column: Solved Graph Classes (All k >= 1) -->
   <g filter="url(#shadow)">
-    <!-- Cographs -->
-    <rect x="24" y="176" width="256" height="92" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-    <rect x="38" y="188" width="110" height="20" rx="10" fill="#16a34a"/>
-    <text x="93" y="202" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">LEAN 4 VERIFIED</text>
-    <text x="38" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14532d">All Cographs (P&#x2084;-free)</text>
-    <text x="38" y="245" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#166534">Theorem 3b &#x2014; all k &#x2265; 1</text>
-    <text x="38" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#15803d">Strictly subsumes &#x03BA;(G) = 1</text>
+    <rect x="24" y="174" width="268" height="106" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="38" y="185" width="136" height="20" rx="10" fill="#16a34a"/>
+    <text x="106" y="199" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">LEAN 4 &amp; PURE HUMAN</text>
+    <text x="38" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">Cographs &amp; Cocomparability</text>
+    <text x="38" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#166534">&#x2022; Cographs P&#x2084;-free [Thm 3b &#x2014; Lean 4]</text>
+    <text x="38" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#166534">&#x2022; Cocomparability [Thm 3f]: interval,</text>
+    <text x="38" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3" fill="#15803d">  permutation, trapezoid, co-bipartite</text>
 
-    <!-- Claw-free -->
-    <rect x="24" y="284" width="256" height="92" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-    <rect x="38" y="296" width="88" height="20" rx="10" fill="#4f46e5"/>
-    <text x="82" y="310" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">PROVED</text>
-    <text x="38" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1b4b">All Claw-Free Graphs</text>
-    <text x="38" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#312e81">Theorem 3a &#x2014; all k &#x2265; 1</text>
-    <text x="38" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4338ca">Includes all line graphs L(H)</text>
+    <rect x="24" y="294" width="268" height="114" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+    <rect x="38" y="305" width="150" height="20" rx="10" fill="#4f46e5"/>
+    <text x="113" y="319" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">ALL k &#x2265; 1 (NEW CLASSES)</text>
+    <text x="38" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e1b4b">{K&#x2082;+P&#x2083;, K&#x2082;+K&#x2083;}-Free &amp; Chordal</text>
+    <text x="38" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; {K&#x2082;+P&#x2083;, K&#x2082;+K&#x2083;}-free [Thm 3c]: all</text>
+    <text x="38" y="376" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3" fill="#4338ca">  2K&#x2082;-free, split (@jakobschw17), co-chordal</text>
+    <text x="38" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; Chordal (P&#x2083;+K&#x2083;)-free [Thm 3e]</text>
   </g>
 
-  <!-- Right Column: Small Connectivity -->
+  <!-- Right Column: Connectivity & Topological Classes -->
   <g filter="url(#shadow)">
-    <!-- k = 1 -->
-    <rect x="640" y="176" width="256" height="92" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
-    <rect x="654" y="188" width="110" height="20" rx="10" fill="#16a34a"/>
-    <text x="709" y="202" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">LEAN 4 + HUMAN</text>
-    <text x="654" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#14532d">&#x03BA;(G) = 1  (tree &#x2264; 3)</text>
-    <text x="654" y="245" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#166534">Theorem 1 &#x2014; 10-line proof</text>
-    <text x="654" y="260" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#15803d">Forces &#x03B1;(G) &#x2264; 2 &#x21D2; traceable</text>
+    <rect x="628" y="174" width="268" height="106" rx="10" fill="#f0fdf4" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="642" y="185" width="144" height="20" rx="10" fill="#16a34a"/>
+    <text x="714" y="199" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CLOSED FOR &#x03BA; &#x2264; 3</text>
+    <text x="642" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#14532d">Small Connectivity &amp; Planar</text>
+    <text x="642" y="241" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#166534">&#x2022; &#x03BA; &#x2264; 2 [Thms 1, 4] &amp; &#x03BA; = 3 [Torcivia, Lean 4]</text>
+    <text x="642" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#166534">&#x2022; All Planar &amp; Projective-Planar [Thm 3g]</text>
+    <text x="642" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3" fill="#15803d">  (Tutte 1956 / Thomas&#x2013;Yu 1994)</text>
 
-    <!-- k = 2 -->
-    <rect x="640" y="284" width="256" height="92" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-    <rect x="654" y="296" width="122" height="20" rx="10" fill="#4f46e5"/>
-    <text x="715" y="310" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CLOSED (SAT+P&#xD3;SA)</text>
-    <text x="654" y="334" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1e1b4b">&#x03BA;(G) = 2  (tree &#x2264; 4)</text>
-    <text x="654" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#312e81">Theorem 4 &#x2014; 0 counterexamples</text>
-    <text x="654" y="368" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#4338ca">Human Lemmas 1&#x2013;3 + finite cores</text>
+    <rect x="628" y="294" width="268" height="114" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
+    <rect x="642" y="305" width="144" height="20" rx="10" fill="#4f46e5"/>
+    <text x="714" y="319" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CLAW-FREE &amp; k = 4</text>
+    <text x="642" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e1b4b">Claw-Free, Bipartite &amp; k = 4</text>
+    <text x="642" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; All Claw-Free [Thm 3a] &amp; Bipartite</text>
+    <text x="642" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; Non-1-tough reduced [Torcivia]</text>
+    <text x="642" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; k=4 Indep-X: a &#x2208; {4,5}, &#x2211;e&#x209B; &#x2264; 1 [Thm 5g]</text>
   </g>
 
-  <!-- Center Box: Remaining Open Core -->
+  <!-- Center Box: Narrowed Remaining Open Core -->
   <g filter="url(#shadow)">
-    <rect x="304" y="176" width="312" height="200" rx="12" fill="url(#openGrad)" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,3"/>
-    <rect x="380" y="190" width="160" height="22" rx="11" fill="#ea580c"/>
-    <text x="460" y="205" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">REMAINING OPEN CORE</text>
-    <text x="460" y="232" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#7c2d12">
-      Any Counterexample G Must Satisfy:
+    <rect x="308" y="174" width="304" height="234" rx="12" fill="url(#openGrad)" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,3"/>
+    <rect x="380" y="188" width="160" height="22" rx="11" fill="#ea580c"/>
+    <text x="460" y="203" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">REMAINING OPEN CORE</text>
+    <text x="460" y="230" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#7c2d12">
+      Any Counterexample G Must Be:
     </text>
-    <text x="324" y="258" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a3412">&#x2022;  &#x03BA;(G) &#x2265; 3  and  tree(G) &#x2264; &#x03BA;(G) + 2</text>
-    <text x="324" y="280" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a3412">&#x2022;  Contains BOTH induced K&#x2081;,&#x2083; and P&#x2084;</text>
-    <text x="324" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a3412">&#x2022;  Scattering number s(G) &#x2264; 1</text>
-    <text x="324" y="324" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a3412">&#x2022;  Admits a spanning tree with &#x0394;(T) &#x2264; 3</text>
-    <text x="324" y="346" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#9a3412">&#x2022;  |V(G)| &#x2265; 11  (SAT-checked up to n = 10)</text>
-    <text x="324" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-style="italic" fill="#c2410c">   (&#x03BA; = 3 partially reduced; &#x03BA; &#x2265; 4 needs uniform proof)</text>
+    <text x="326" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  1-tough, non-planar, &#x03BA;(G) &#x2265; 4</text>
+    <text x="326" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Contains K&#x2081;,&#x2083;, P&#x2084;, and K&#x2082;+H&#x2083; (H&#x2083; &#x2208; {P&#x2083;,K&#x2083;})</text>
+    <text x="326" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Not cocomparability, not bipartite</text>
+    <text x="326" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  If chordal: must contain P&#x2083; + K&#x2083;</text>
+    <text x="326" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Admits &#x0394;(T) &#x2264; 3 spanning tree</text>
+    <text x="326" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  If k=4 &amp; X indep: a &#x2208; {4,5}, &#x2211;e&#x209B; &#x2264; 1</text>
+    <text x="460" y="394" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-style="italic" fill="#c2410c">
+      Only general 1-tough &#x03BA; &#x2265; 4 remains open
+    </text>
   </g>
 
-  <!-- Connector arrows into center -->
-  <line x1="280" y1="222" x2="300" y2="222" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
-  <line x1="280" y1="330" x2="300" y2="330" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
-  <line x1="620" y1="222" x2="640" y2="222" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
-  <line x1="620" y1="330" x2="640" y2="330" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+  <!-- Connector dashes -->
+  <line x1="292" y1="227" x2="308" y2="227" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="292" y1="351" x2="308" y2="351" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="612" y1="227" x2="628" y2="227" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
+  <line x1="612" y1="351" x2="628" y2="351" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,2"/>
 
-  <!-- Bottom Strip: Key Obstructions Discovered -->
-  <rect x="24" y="396" width="872" height="82" rx="10" fill="#fef2f2" stroke="#f43f5e" stroke-width="1.5"/>
-  <rect x="38" y="408" width="166" height="20" rx="10" fill="#e11d48"/>
-  <text x="121" y="422" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">WALLS &amp; OBSTRUCTIONS</text>
-  <text x="216" y="423" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#881337">
-    Why Standard Proof Strategies Fail
+  <!-- Bottom Strip: Walls & Breakthroughs -->
+  <rect x="24" y="426" width="872" height="82" rx="10" fill="#fef2f2" stroke="#f43f5e" stroke-width="1.5"/>
+  <rect x="38" y="438" width="186" height="20" rx="10" fill="#e11d48"/>
+  <text x="131" y="452" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">KNOWN OBSTRUCTIONS</text>
+  <text x="236" y="453" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#881337">
+    Why Standard Proof Routes Fail (and What Broke Through)
   </text>
-  <text x="38" y="446" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#9f1239">
-    1. G(m, k) has &#x03BA; = k, tree = k+2, &#x03B1; = m+k &#x2192; &#x221E; (Chv&#xE1;tal&#x2013;Erd&#x151;s fails)   2. Static longest-path rules fail at n &#x2248; 18 (P&#xF3;sa rotation required)
+  <text x="38" y="476" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#9f1239">
+    1. G(m, k) has &#x03B1; = m+k &#x2192; &#x221E; (Chv&#xE1;tal&#x2013;Erd&#x151;s fails)   2. Static longest-path rules fail at n &#x2248; 18 (P&#xF3;sa rotation required)
   </text>
-  <text x="38" y="466" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#9f1239">
-    3. Split-graph fixed Hall matching fails at k = 8, |K| = 40, |I| = 13   4. Local &#x03BA; = 3 cores allow clique-twin attachments in r&#x2081; &lt; u&#x2098; &lt; r&#x2082;
+  <text x="38" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#9f1239">
+    3. Split fixed-matching wall SOLVED via P&#xF3;sa gap-counting (@jakobschw17) &#x2192; extended here to {K&#x2082;+P&#x2083;, K&#x2082;+K&#x2083;}-free &amp; chordal (P&#x2083;+K&#x2083;)-free
   </text>
 </svg>
