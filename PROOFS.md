@@ -120,6 +120,24 @@ where $v \in N(T)$ is the entry vertex of a shortest path from $x$ to $T$. In pa
 
 By Theorem 2c, every connected graph with $\mathrm{tree}(G) \le \kappa(G) + 2$ satisfies $c(G - S) - |S| \le 1$ for all $S$, hence $\pi(G) = 1$, i.e. $G$ has a Hamiltonian path. $\square$
 
+**Theorem 3c (All $\{K_2 + P_3,\, K_2 + K_3\}$-Free Graphs — Including All $2K_2$-Free, Split, Pseudo-Split, and Co-Chordal Graphs, All $k \ge 1$).** Let $G$ be a finite simple connected graph with $|V(G)| \ge 2$ and $\mathrm{tree}(G) - 2 \le \kappa(G)$. Suppose $G$ is **$\{K_2 + P_3,\, K_2 + K_3\}$-free** (equivalently, no edge $ab$ is anticomplete to a 3-vertex path $c - d - e$ in $G$). Then $G$ has a Hamiltonian path.
+
+*Attribution:* This theorem builds directly on (i) David Torcivia's `G + z` 2-factor / spanning path-and-cycles cover theorem ([`davidtorcivia/conjecture-199`](https://github.com/davidtorcivia/conjecture-199), Zenodo `10.5281/zenodo.24703991`), and (ii) `jakobschw17`'s uniform all-$k$ Pósa-rotation gap-counting theorem for split graphs ([`jakobschw17/wowii-199-split`](https://github.com/jakobschw17/wowii-199-split)), extending the latter uniformly from split graphs ($\{2K_2, C_4, C_5\}$-free) to all $2K_2$-free graphs and all $\{K_2 + P_3,\, K_2 + K_3\}$-free graphs.
+
+**Proof.** Let $k := \kappa(G) \ge 1$. If $k \le 2$, $G$ is traceable by Theorems 1 and 4 (and for $k = 3$, also by Torcivia's $\kappa = 3$ theorem). Assume $k \ge 3$ and suppose for contradiction that $G$ is not traceable.
+
+1. **Minimal path-and-cycles cover:** By Torcivia's 2-factor theorem for $G + z$ ($k \ge 3$), $G + z$ has a 2-factor; choose one with the minimum number of cycles and delete $z$ from its cycle to obtain a spanning path $P$ ($|V(P)| \ge 2$) and residual cycles $C_1, \dots, C_r$ ($r \ge 1$). Let $X \subseteq V(P)$ be the set of all endpoints reachable from $P$ by reversals and Pósa rotations. By minimality of $r$, $|V(P)| \ge 3$, no reordering of $P$ has adjacent endpoints, and **$X$ is anticomplete to $V(C_1) \cup \dots \cup V(C_r)$**.
+2. **Extracting $H_3 \subseteq C_1$:** Since $C_1$ is a cycle of length $\ge 3$, take three consecutive vertices $w_1 - w_2 - w_3$ along $C_1$. Then $H_3 := \{w_1, w_2, w_3\}$ induces either $P_3$ or $K_3$, and $X$ is anticomplete to $H_3$.
+3. **$X$ is independent:** If $x_1 x_2 \in E(G)$ for some $x_1, x_2 \in X$, then $\{x_1, x_2\}$ is an edge anticomplete to $H_3$, inducing $K_2 + P_3$ or $K_2 + K_3$, contradiction.
+4. **Every singleton gap hits $H_3$:** Since $X$ is independent and contains both endpoints of $P$, $P - X$ decomposes into exactly $|X| - 1$ maximal contiguous subpaths (gaps) $B$. By `jakobschw17`'s gap-counting lemma (`ROTATIONS.md` §3):
+   - Every non-singleton gap $B$ ($|B| \ge 2$) has no interior vertex adjacent to $X$ and disjoint $X$-neighborhoods at its two ends $u, v$, so a shortest $u,v$-path in $G[B]$ plus those $X$-leaves induces a tree of order $\ge 2 + e(X, B) \le k + 2$, giving $e(X, B) \le k$.
+   - For every singleton gap $B = \{u\}$, $u$ is adjacent on $P$ to a vertex $x \in X$. If $u$ had no neighbor in $H_3$, then the edge $ux$ would be anticomplete to $H_3$, inducing $K_2 + P_3$ or $K_2 + K_3$, contradiction. Hence $u$ has a neighbor $w \in H_3 \subseteq V(C_1)$. Since $w \not\sim X$, $\{u\} \cup (N(u) \cap X) \cup \{w\}$ is an induced star $K_{1, e(X, \{u\}) + 1}$, giving $e(X, \{u\}) + 2 \le k + 2 \implies e(X, \{u\}) \le k$.
+5. **Contradiction:** Since $X$ is independent and all neighbors of $X$ lie on $P$,
+   $$k|X| \le \sum_{x \in X} d_G(x) = \sum_{B} e(X, B) \le k(|X| - 1),$$
+   impossible. Hence $G$ has a Hamiltonian path (and `jakobschw17`'s polynomial-time Pósa-rotation merging routine constructs it without needing any structural decomposition). $\square$
+
+**Corollary 3d (All $2K_2$-Free, Pseudo-Split, and Co-Chordal Graphs, All $k \ge 1$).** Every connected $2K_2$-free graph (in particular, every split, pseudo-split, or co-chordal graph) with $|V(G)| \ge 2$ and $\mathrm{tree}(G) - 2 \le \kappa(G)$ has a Hamiltonian path. *(Immediate from Theorem 3c, since both $K_2 + P_3$ and $K_2 + K_3$ contain $2K_2$.)* $\square$
+
 ---
 
 ## 4. The $\kappa(G) = 2$ Case
@@ -180,6 +198,18 @@ For every $k \ge 2$ and $m \ge 2$, define $G(m, k)$ on $(k + 1)m + k$ vertices:
 - $k$ vertices $z_1, \dots, z_k$ with $N(z_j) = P_1 \cup \dots \cup P_m$.
 
 Then $\kappa(G(m, k)) = k$, $\mathrm{tree}(G(m, k)) = k + 2$, and $\alpha(G(m, k)) = m + k \to \infty$ (all traceable). Thus no bound of the form $\alpha(G) \le f(\mathrm{tree}(G))$ can prove WOWII #199 for any $k \ge 2$. Proposition 5a shows why $G(m, k)$-style universal vertices cannot appear along a longest path of a non-traceable graph (in $G(m, k)$, every edge in $G - I$ shares $k$ neighbors in $I$, giving degree sum $2k + 2$ rather than $\le k + 2$).
+
+### 5c. General-$k$ Saturated-Gap Overlap & Portal-Locking Lemma (All $k \ge 3$)
+
+Combining Torcivia's spanning cover theorem ($k \ge 3$), `jakobschw17`'s gap-counting lemma, and Propositions 2e–2g yields the following general-$k$ structural constraint for **arbitrary** (not necessarily restricted-class) non-traceable graphs whenever the Pósa-reachable endpoint set $X$ is independent:
+
+**Proposition 5d (Saturated-Gap Overlap & Portal-Locking, All $k \ge 3$).** Let $G$ be a non-traceable graph with $\kappa(G) = k \ge 3$ and $\mathrm{tree}(G) \le k + 2$, let $P \cup C_1 \cup \dots \cup C_r$ ($r \ge 1$) be a minimum-cycle spanning cover from $G + z$, and let $X$ be the Pósa-reachable endpoint set of $P$. If $X$ is independent, then:
+1. *(jakobschw17)* There exist at least $h \ge k$ singleton gaps $U = \{u_1, \dots, u_h\} \subseteq V(P) \setminus X$ such that $|N(u_i) \cap X| = k + 1$ and $N(u_i) \cap V(C_1) = \emptyset$ for all $i$.
+2. *(Pairwise Overlap)* For every distinct $u_i, u_j \in U$,
+   $$|N(u_i) \cap N(u_j) \cap X| \ge \begin{cases} \lceil (k + 2)/2 \rceil & \text{if } u_i \sim u_j, \\ \lceil (k + 3)/2 \rceil & \text{if } u_i \not\sim u_j. \end{cases}$$
+3. *(Portal-Locking Against $C_1$)* Every vertex $p \notin X$ adjacent to both some $u_i \in U$ and some $w \in V(C_1)$ must be a portal with $|N(p) \cap N(u_i) \cap X| \ge 2$.
+
+**Proof.** (1) Follows from $k|X| \le \sum_B e(X, B) \le k(|X| - 1) + h$. (2) If $u_i \sim u_j$, the double star on $u_i u_j$ with independent leaves $(N(u_i) \cap X) \triangle (N(u_j) \cap X)$ has order $2 + 2(k + 1 - c) \le k + 2$, giving $c \ge \lceil (k + 2)/2 \rceil$. If $u_i \not\sim u_j$, then $N(u_i) \cap N(u_j) \cap X \ne \emptyset$ (else the disjoint stars $\{u_i\} \cup (N(u_i) \cap X)$ and $\{u_j\} \cup (N(u_j) \cap X)$ at distance $d \ge 2$ violate Proposition 2e: $2k + 2 \le 2k$); picking $x \in N(u_i) \cap N(u_j) \cap X$, the induced tree on $\{u_i, x, u_j\} \cup ((N(u_i) \cap X) \triangle (N(u_j) \cap X))$ has order $3 + 2(k + 1 - c) \le k + 2$, giving $c \ge \lceil (k + 3)/2 \rceil$. (3) Since $w \not\sim u_i$ and $w \not\sim X$, $\{w, p, u_i\} \cup ((N(u_i) \cap X) \setminus N(p))$ is an induced tree of order $3 + (k + 1) - |N(p) \cap N(u_i) \cap X| \le k + 2$, giving $|N(p) \cap N(u_i) \cap X| \ge 2$. $\square$
 
 ---
 
