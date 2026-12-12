@@ -138,6 +138,24 @@ By Theorem 2c, every connected graph with $\mathrm{tree}(G) \le \kappa(G) + 2$ s
 
 **Corollary 3d (All $2K_2$-Free, Pseudo-Split, and Co-Chordal Graphs, All $k \ge 1$).** Every connected $2K_2$-free graph (in particular, every split, pseudo-split, or co-chordal graph) with $|V(G)| \ge 2$ and $\mathrm{tree}(G) - 2 \le \kappa(G)$ has a Hamiltonian path. *(Immediate from Theorem 3c, since both $K_2 + P_3$ and $K_2 + K_3$ contain $2K_2$.)* $\square$
 
+**Lemma 3e-0 (Zero Common Type-2 Portal Occurrences in All Chordal Graphs, All $k \ge 3$).** Let $G$ be **any** non-traceable **chordal** graph (no induced cycle $C_{\ge 4}$) with $\kappa(G) \ge 3$ and $\mathrm{tree}(G) \le \kappa(G) + 2$, let $P \cup C_1 \cup \dots \cup C_r$ ($r \ge 1$) be a minimum-cycle spanning cover from $G + z$, and let $H_1, \dots, H_q$ be the connected components of $G[X]$. Then **no component $H_j$ meets both distinct portals of any non-singleton interval $B$** ($r_j = 0$ for all $j$, killing the entire $N^+$ error term in Torcivia's incidence identity).
+
+**Proof.** Suppose $H_j$ meets both distinct portals $u, v$ of a non-singleton interval $B$ ($|B| \ge 2$). By portal disjointness, $N(u) \cap N(v) \cap H_j = \emptyset$. Take a shortest path $R$ in $H_j$ between $N(u) \cap H_j$ and $N(v) \cap H_j$ (so $|V(R)| \ge 2$, $R$ is chordless, and no interior vertex of $R$ sees $u$ or $v$), and a shortest $u,v$-path $Q$ in $G[B]$ (so $|V(Q)| \ge 2$, $Q$ is chordless, and no interior vertex of $Q$ sees $X \supseteq V(R)$). Then $V(Q) \cup V(R)$ induces a cycle of length $|V(Q)| + |V(R)| \ge 4$, contradicting chordality. $\square$
+
+**Theorem 3e (All Chordal $(P_3 + K_3)$-Free Graphs, All $k \ge 1$).** Let $G$ be a finite simple connected **chordal** graph containing no induced $P_3$ anticomplete to a triangle $K_3$ (allowing arbitrarily large disjoint cliques $K_a + K_b$). If $|V(G)| \ge 2$ and $\mathrm{tree}(G) - 2 \le \kappa(G)$, then $G$ has a Hamiltonian path.
+
+*Attribution:* Combines David Torcivia's `G + z` 2-factor theorem and **Block Invariance Lemma** (`lem:f-inv` in [`davidtorcivia/conjecture-199`](https://github.com/davidtorcivia/conjecture-199)), `@jakobschw17`'s Pósa-rotation gap-counting framework ([`jakobschw17/wowii-199-split`](https://github.com/jakobschw17/wowii-199-split)), and Lemma 3e-0 above.
+
+**Proof.** For $k \le 2$, apply Theorems 1 and 4. Assume $k := \kappa(G) \ge 3$ and suppose for contradiction $G$ is not traceable. Take Torcivia's minimum-cycle spanning cover $P \cup C_1 \cup \dots \cup C_r$ ($r \ge 1$) from $G + z$, let $X$ be the Pósa-reachable endpoint set of $P$, and let $H_1, \dots, H_q$ be the connected components of $G[X]$.
+
+1. **Extracting a triangle $T_3 \subseteq V(C_1)$:** Since $G$ is chordal and $C_1$ is a cycle of length $\ell \ge 3$, induction on $\ell$ (splitting along a chord when $\ell \ge 4$) shows $G[V(C_1)]$ contains a triangle $T_3 \cong K_3$, completely anticomplete to $X$.
+2. **Every component $H_j$ of $G[X]$ is a clique:** A connected graph is a clique iff it is $P_3$-free. If any $H_j$ were not a clique, it would contain an induced $P_3$ anticomplete to $T_3$, giving an induced $P_3 + K_3$, contradiction.
+3. **One block per component ($b_j = 1$, hence $m = q - 1$ intervals):** For any $H_j$, take a rotated path $P'$ ending at $v \in H_j$. By Torcivia's Block Invariance Lemma (`lem:f-inv`), $v$ is nonadjacent to the right endpoint of every nonsuffix $H_j$-block. Since $H_j$ is a clique, $v$ is adjacent to every other vertex of $H_j$, so no nonsuffix block exists. Thus $b_j = 1$ for all $j$, and $P - X$ has exactly $m = \sum_{j=1}^q b_j - 1 = q - 1$ intervals.
+4. **Gap count contradiction:** Let $\mathcal{H}(B)$ be the set of components $H_j$ with a neighbor in $B$:
+   - If $|B| \ge 2$ (portals $u \ne v$): by Lemma 3e-0 ($r_j = 0$), $\mathcal{H}(u)$ and $\mathcal{H}(v)$ are disjoint. Picking one neighbor in $H_j$ per $j \in \mathcal{H}(u) \cup \mathcal{H}(v)$ gives an independent set attached to the ends of a shortest $u,v$-path $Q$ in $G[B]$, forming an induced tree of order $\ge 2 + |\mathcal{H}(B)| \le k + 2$, so $|\mathcal{H}(B)| \le k$.
+   - If $B = \{u\}$ (singleton): $u$ lies between two distinct components of $G[X]$ on $P$, giving neighbors $x, y \in X$ with $x \not\sim y$ (so $\{x, u, y\}$ is an induced $P_3$). Since $G$ is $(P_3 + K_3)$-free, $u$ has a neighbor $w \in T_3 \subseteq V(C_1)$. Picking one neighbor in $H_j$ per $j \in \mathcal{H}(u)$ plus $w$ yields an induced star $K_{1, |\mathcal{H}(u)| + 1}$, so $|\mathcal{H}(u)| \le k$.
+   By $k$-connectivity and Lemma 3e-0 ($r_j = 0$), every $H_j$ hits $d_{\mathrm{int}}(H_j) = n_j \ge k$ distinct intervals, giving $kq \le \sum_{j=1}^q n_j = \sum_B |\mathcal{H}(B)| \le km = k(q - 1)$, contradiction. $\square$
+
 ---
 
 ## 4. The $\kappa(G) = 2$ Case
