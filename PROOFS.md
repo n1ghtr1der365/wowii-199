@@ -235,6 +235,23 @@ Combining Torcivia's spanning cover theorem ($k \ge 3$), `jakobschw17`'s gap-cou
 
 **Proof.** (1) Follows from $k|X| \le \sum_B e(X, B) \le k(|X| - 1) + h$. (2) If $u_i \sim u_j$, the double star on $u_i u_j$ with independent leaves $(N(u_i) \cap X) \triangle (N(u_j) \cap X)$ has order $2 + 2(k + 1 - c) \le k + 2$, giving $c \ge \lceil (k + 2)/2 \rceil$. If $u_i \not\sim u_j$, then $N(u_i) \cap N(u_j) \cap X \ne \emptyset$ (else the disjoint stars $\{u_i\} \cup (N(u_i) \cap X)$ and $\{u_j\} \cup (N(u_j) \cap X)$ at distance $d \ge 2$ violate Proposition 2e: $2k + 2 \le 2k$); picking $x \in N(u_i) \cap N(u_j) \cap X$, the induced tree on $\{u_i, x, u_j\} \cup ((N(u_i) \cap X) \triangle (N(u_j) \cap X))$ has order $3 + 2(k + 1 - c) \le k + 2$, giving $c \ge \lceil (k + 3)/2 \rceil$. (3) Since $w \not\sim u_i$ and $w \not\sim X$, $\{w, p, u_i\} \cup ((N(u_i) \cap X) \setminus N(p))$ is an induced tree of order $3 + (k + 1) - |N(p) \cap N(u_i) \cap X| \le k + 2$, giving $|N(p) \cap N(u_i) \cap X| \ge 2$. $\square$
 
+**Proposition 5e (Universal Row Bound, Singleton-Contact Cost, and Saturated-Gap Cap, All $k \ge 3$).** Under the hypotheses of Proposition 5d (arbitrary non-traceable graph with $\kappa(G) = k \ge 3$, $\mathrm{tree}(G) \le k + 2$, and independent $X$), let $A := U$ ($a := |A|$) be the saturated singleton gaps, $B$ the remaining gaps, and $e_s := k - e(X, s) \ge 0$ ($s \in B$). Then for every $u \in A$ (writing $A_u := N(u) \cap X$):
+1. **(General-$k$ Row Inequality):**
+   $$(a - 1)\lceil k / 2 \rceil + \sum_{s \in B} \big(e(A_u, s) + e_s\big) \le k^2 - k.$$
+   In particular, $k \le a \le 2k - 1$ for even $k \ge 4$, $a \le 2k - 3$ for odd $k \ge 5$, and $a \le 4$ for $k = 3$.
+2. **(Universal Singleton-Contact Cost $\ge 2$):** Every singleton gap $s \in B$ that has a neighbor $w \in V(C_1)$ satisfies
+   $$e(A_u, s) + e_s \ge 2.$$
+3. **(Mandatory Non-Singleton $C_1$-Contact for $k \in \{3, 4, 5\}$):** For $k \in \{3, 4, 5\}$, $N(C_1)$ cannot consist solely of singleton gaps (since $(k - 1)\lceil k/2 \rceil + 2k > k^2 - k$: $10 > 6$, $14 > 12$, $22 > 20$ respectively).
+
+**Proof.** (1) Double counting edges incident to $X$ gives $k + \sum_{x \in X} \sigma_x + \sum_{s \in B} e_s = a$, where $\sigma_x := d_G(x) - k \ge 0$. Counting edges from $A_u$ ($|A_u| = k + 1$) to all other gaps gives
+$$\sum_{v \in A \setminus \{u\}} |A_u \cap A_v| + \sum_{s \in B} e(A_u, s) = (k - 1)(k + 1) + \sum_{x \in A_u} \sigma_x \le k^2 - 1 + a - k - \sum_{s \in B} e_s.$$
+By Proposition 5d(2), $|A_u \cap A_v| \ge \lceil (k + 2)/2 \rceil = \lceil k/2 \rceil + 1$ for every $v \in A \setminus \{u\}$; moving $a$ and $\sum e_s$ to the left yields $(a - 1)\lceil k/2 \rceil + \sum_{s \in B} (e(A_u, s) + e_s) \le k^2 - k$, from which the upper bounds on $a$ follow immediately.
+(2) Let $s \in B$ be a singleton gap with $s \sim w \in V(C_1)$, and let $m_s := e(A_u, s) = |N(s) \cap A_u|$:
+- If $m_s = 0$: Proposition 5d(3) gives $s \not\sim u$, so the two stars $\{u\} \cup A_u$ ($k + 1$ leaves) and $\{s\} \cup (N(s) \cap X) \cup \{w\}$ ($k - e_s + 1$ leaves) are vertex-disjoint and anticomplete; Proposition 2e forces $(k + 1) + (k - e_s + 1) \le 2k \implies e_s \ge 2$.
+- If $m_s \ge 1$ and $s \sim u$: Proposition 5d(3) gives $m_s \ge 2$.
+- If $m_s \ge 1$ and $s \not\sim u$: picking $x \in N(s) \cap A_u$, the induced tree $\{w, s, x, u\} \cup (A_u \setminus N(s))$ has order $4 + (k + 1 - m_s) \le k + 2 \implies m_s \ge 3$.
+In all three cases $e(A_u, s) + e_s \ge 2$. (3) Follows from (1), (2), $a \ge k$, and $|N(C_1)| \ge k$ by $k$-connectivity. $\square$
+
 ---
 
 ## 6. Partial Progress on the $\kappa(G) = 3$ Case *(Incomplete — Open)*
