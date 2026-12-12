@@ -132,6 +132,17 @@ lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture199Cographs
 
 ---
 
+## Acknowledgements & Related Work
+
+**Theorem 3c** (all $\{K_2 + P_3,\, K_2 + K_3\}$-free / $2K_2$-free graphs, all $k \ge 1$) and **Proposition 5d** (general-$k$ saturated-gap overlap & portal-locking) build directly on two key works:
+
+- **[@jakobschw17](https://github.com/jakobschw17) — [`jakobschw17/wowii-199-split`](https://github.com/jakobschw17/wowii-199-split)** *(CC BY-NC-SA 4.0)*:
+  Proved and Lean 4-verified WOWII Conjecture 199 for **all split graphs of every connectivity $k \ge 1$**, breaking through Wall 3 via the uniform Pósa-rotation gap-counting inequality ($k|X| \le k(|X|-1) + h$) and a polynomial-time cycle-absorption algorithm (`split_path.py`). Our Theorem 3c and Proposition 5d directly extend `@jakobschw17`'s gap-counting argument and reuse the same cycle-absorption mechanism in [`verify_k2_h3_free.py`](verify_k2_h3_free.py).
+- **David Torcivia — [`davidtorcivia/conjecture-199`](https://github.com/davidtorcivia/conjecture-199)** *(Zenodo [doi:10.5281/zenodo.24703991](https://doi.org/10.5281/zenodo.24703991), paper CC BY 4.0 / programs MIT)*:
+  Proved the `G + z` 2-factor / spanning path-and-cycles cover theorem ($k \ge 3$), the reduction to 1-tough graphs, bipartite & interval graphs, and a Lean 4-verified proof of the $\kappa = 3$ case without computer search.
+
+---
+
 ## License
 
 This work is licensed under the **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0)](LICENSE)**.

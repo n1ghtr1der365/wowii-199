@@ -27,6 +27,14 @@ Under the following terms:
 Full legal code:
 https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
+Upstream Attribution:
+  * Theorem 3c, Proposition 5d, and `verify_k2_h3_free.py` build directly on
+    the Pósa-rotation gap-counting proof and cycle-absorption algorithm of
+    jakobschw17 (https://github.com/jakobschw17/wowii-199-split), licensed
+    under CC BY-NC-SA 4.0, and on the `G + z` 2-factor / spanning cover
+    theorem of David Torcivia (https://github.com/davidtorcivia/conjecture-199,
+    doi:10.5281/zenodo.24703991), licensed under CC BY 4.0 / MIT.
+
 For commercial licensing inquiries or dual-licensing requests (e.g., for
 upstream inclusion in Apache-2.0 repositories such as formal-conjectures),
 please open an issue in this repository.
