@@ -294,6 +294,22 @@ In particular, at $k = 4$ with $a = 5$, there is at most **one** Type HIT non-si
 $$|L_s \cap A_v| \ge |L_s \cap A_u \cap A_v| \ge \lceil (k + 2 - e_s)/2 \rceil + \lceil (k + 2)/2 \rceil - (k + 1) \ge (k + 2) - (k + 1) = 1.$$
 Thus $e(A_v, B_s) \ge 1$, so Proposition 5f(1) forces $e(A_v, B_s) \ge \lceil (k + 2 - e_s)/2 \rceil$ for every $v \in A$. In the Type MISS case, if $z_1 \in A$ then minimality of $\mathrm{dist}(S_u, T_s)$ forces $|R_{\mathrm{int}}| = 1$ so $z_1$ sees $V(Q)$, contradicting Proposition 5f(1) since $e(A_{z_1}, B_s) = 0$. $\square$
 
+**Theorem 5i (General-$k$ Type-HIT Cap & Rigid Collapse of $k = 4, a = 5$).** Under the hypotheses of Proposition 5e (arbitrary non-traceable graph with $\kappa(G) = k \ge 3$, $\mathrm{tree}(G) \le k + 2$, and independent $X$):
+1. **(General-$k$ Type-HIT Cap, All $k \ge 3$):** If any Type HIT non-singleton gap $B_1$ with deficit $e_1 \in \{0, 1\}$ exists, then
+   $$a\big(\lceil (k + 2 - e_1)/2 \rceil - 1\big) \le (k - e_1)(k - 1) - k - e_1.$$
+   In particular:
+   - For **$k = 3$**: **zero** Type HIT gaps exist ($2a \le 3$ for $e_1 = 0$, $a \le 0$ for $e_1 = 1$).
+   - For **$k = 4$**: **zero** Type HIT gaps exist with $e_1 = 1$ ($2a \le 4$), **zero** Type HIT gaps exist when $a = 5$ ($2a \le 8 \implies a \le 4$), and at $a = 4, e_1 = 0$ exact equality $12 = 12$ forces every $x \in N(B_1) \cap X$ to have $3$ neighbors in $A$, $1$ in $B_1$, and $0$ in every other gap $B \setminus \{B_1\}$.
+   - For **$k = 5$**: $e_1 = 0$ Type HIT gaps require $a = 5$ ($3a \le 15$).
+2. **(Complete Elimination of $e_s = 0$ and $|V(Q)| = 3$ Non-Singleton Gaps at $k = 4, a = 5$):** In any Independent-$X$ counterexample at $k = 4$ with $a = 5$, **every** vertex $x \in X$ has $d_G(x) = 4$, and there is **exactly one** non-singleton gap $B_s$ in the entire graph — which must be Type MISS with $e_s = 1$, $|V(Q)| = 2$ ($p_1 \sim p_2$), $|N(B_s) \cap X| = 3$, and $N(C_1) \subseteq B_s \cup \{s_0\}$ for a single singleton gap $s_0 \in B$ with $s_0 \sim p_1, p_2$.
+
+**Proof.** (1) Let $L_1 := N(B_1) \cap X$ ($|L_1| = k - e_1$). By Proposition 5h, $e(A, L_1) \ge a \cdot \lceil (k + 2 - e_1)/2 \rceil$. On the other hand, each $x \in L_1$ has at least one neighbor in $B_1$, so $|N(x) \cap A| \le d_G(x) - 1 = (k - 1) + \sigma_x$. Summing over $L_1$ and using $\sum_{x \in L_1} \sigma_x \le \sum_{x \in X} \sigma_x \le a - k - e_1$ gives
+$$a \cdot \lceil (k + 2 - e_1)/2 \rceil \le e(A, L_1) \le (k - e_1)(k - 1) + (a - k - e_1),$$
+rearranging to the claimed bound.
+(2) At $k = 4, a = 5$, part (1) eliminates all Type HIT non-singleton gaps, so every non-singleton gap $B_s$ is Type MISS. Suppose $B_s$ has $e_s = 0$ (so $|V(Q)| = 2$) or $e_s = 1$ with $|V(Q)| = 3$. Choosing $u \in A$ minimizing $\mathrm{dist}(S_u, T_s)$, Proposition 5h places $z_1 \in B$, and since no Type HIT gap exists, $z_1 = s_0$ must be a singleton gap in $B$ (so $|N(s_0) \cap X| \le 4$). By Proposition 5f(2) (for $e_s = 0$) and Theorem 5g (for $e_s = 1, |V(Q)| = 3$), $|N(s_0) \cap A_u| \ge 3|R_{\mathrm{int}}| + 2\,\mathbf{1}_{s_0 \not\sim u}$, forcing $|R_{\mathrm{int}}| = 1$ ($s_0 = z_1 = z_2$ adjacent to $T_s$) and $|N(s_0) \cap A_u| \ge 3$. For every $v \in A$, $|A_u \cap A_v| \ge 3$ inside the $5$-set $A_u$ gives $|N(s_0) \cap A_v| \ge 3 + 3 - 5 = 1$, so $s_0$ is also a length-$2$ path between $S_v$ and $T_s$. Applying the same $|R_{\mathrm{int}}| = 1$ bound to $(v, T_s)$ yields $|N(s_0) \cap A_v| \ge 3$ for all $5$ vertices $v \in A$. Double counting $e(A, L_{s_0})$ ($L_{s_0} := N(s_0) \cap X$, $|L_{s_0}| \le 4$) then gives
+$$15 \le \sum_{v \in A} |L_{s_0} \cap A_v| = e(A, L_{s_0}) \le 3|L_{s_0}| + \sum_{x \in L_{s_0}} \sigma_x \le 12 + 1 = 13,$$
+contradiction. Since at least one non-singleton gap must touch $C_1$ (Proposition 5e(3)) and $\sum_{s \in B} e_s \le 1$ (Theorem 5g), there is a unique non-singleton gap $B_s$ in $G$, with $e_s = 1$, $|V(Q)| = 2$, and $\sum_{x \in X} \sigma_x = 0$. For this $B_s$, Proposition 5f(2) on the min-distance vertex $s_0 = z_1 \in B$ gives $|N(s_0) \cap A_u| \ge 3|R_{\mathrm{int}}| - 1$; since $|N(s_0) \cap X| \le 4$, this forces $|R_{\mathrm{int}}| = 1$ ($s_0 \sim p_1, p_2$) and $e(A_u, s_0) \ge 2$. Any singleton $s_1 \in N(C_1)$ other than $s_0$ would satisfy $e(A_u, s_1) \ge 2$ (Theorem 5g(3)), pushing $R(u) \ge e(A_u, s_1) + e(A_u, s_0) + e_s \ge 2 + 2 + 1 = 5 > 4$, so $N(C_1) \subseteq B_s \cup \{s_0\}$. $\square$
+
 ---
 
 ## 6. Partial Progress on the $\kappa(G) = 3$ Case *(Incomplete — Open)*
