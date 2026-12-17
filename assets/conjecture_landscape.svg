@@ -33,7 +33,7 @@
     Universal Invariants Holding for Every Candidate Graph
   </text>
   <text x="38" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#065f46">
-    &#x2022; Scattering c(G &#x2212; S) &#x2264; |S| + 1 [Thm 2c &#x2014; Lean 4]   &#x2022; &#x0394;(T) &#x2264; 3 spanning tree [Cor 2f]   &#x2022; Chordal r&#x2C7C; = 0 [Lem 3e-0]   &#x2022; Indep-X row &amp; gap bounds [5d&#x2013;5g]
+    &#x2022; Scattering c(G &#x2212; S) &#x2264; |S| + 1 [Thm 2c &#x2014; Lean 4]   &#x2022; &#x0394;(T) &#x2264; 3 tree [Cor 2f]   &#x2022; Chordal r&#x2C7C; = 0 [3e-0]   &#x2022; Row, gap &amp; HIT bounds [5d&#x2013;5i]
   </text>
 
   <!-- Left Column: Solved Graph Classes (All k >= 1) -->
@@ -66,12 +66,12 @@
     <text x="642" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.3" fill="#15803d">  (Tutte 1956 / Thomas&#x2013;Yu 1994)</text>
 
     <rect x="628" y="294" width="268" height="114" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/>
-    <rect x="642" y="305" width="144" height="20" rx="10" fill="#4f46e5"/>
-    <text x="714" y="319" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CLAW-FREE &amp; k = 4</text>
-    <text x="642" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e1b4b">Claw-Free, Bipartite &amp; k = 4</text>
-    <text x="642" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; All Claw-Free [Thm 3a] &amp; Bipartite</text>
-    <text x="642" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; Non-1-tough reduced [Torcivia]</text>
-    <text x="642" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; k=4 Indep-X: a &#x2208; {4,5}, &#x2211;e&#x209B; &#x2264; 1 [Thm 5g]</text>
+    <rect x="642" y="305" width="166" height="20" rx="10" fill="#4f46e5"/>
+    <text x="725" y="319" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">CLAW-FREE &amp; k &#x2208; {3, 4, 5}</text>
+    <text x="642" y="342" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e1b4b">Claw-Free &amp; General k &#x2264; 5</text>
+    <text x="642" y="361" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; Claw-Free [Thm 3a] &amp; Bipartite</text>
+    <text x="642" y="378" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; No Indep-X for k &#x2208; {3,4,5} [Thm 5j]</text>
+    <text x="642" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" fill="#312e81">&#x2022; Chordal G[X] has P&#x2083; (k &#x2264; 5) [Cor 5k]</text>
   </g>
 
   <!-- Center Box: Narrowed Remaining Open Core -->
@@ -85,9 +85,9 @@
     <text x="326" y="256" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  1-tough, non-planar, &#x03BA;(G) &#x2265; 4</text>
     <text x="326" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Contains K&#x2081;,&#x2083;, P&#x2084;, and K&#x2082;+H&#x2083; (H&#x2083; &#x2208; {P&#x2083;,K&#x2083;})</text>
     <text x="326" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Not cocomparability, not bipartite</text>
-    <text x="326" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  If chordal: must contain P&#x2083; + K&#x2083;</text>
-    <text x="326" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Admits &#x0394;(T) &#x2264; 3 spanning tree</text>
-    <text x="326" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  If k=4 &amp; X indep: a &#x2208; {4,5}, &#x2211;e&#x209B; &#x2264; 1</text>
+    <text x="326" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  For k &#x2208; {4, 5}: X cannot be indep. [5j]</text>
+    <text x="326" y="344" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  If chordal: P&#x2083;+K&#x2083; &amp; G[X] &#x2287; P&#x2083; (k &#x2264; 5)</text>
+    <text x="326" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" fill="#9a3412">&#x2022;  Admits &#x0394;(T) &#x2264; 3 spanning tree [2f]</text>
     <text x="460" y="394" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-style="italic" fill="#c2410c">
       Only general 1-tough &#x03BA; &#x2265; 4 remains open
     </text>
@@ -110,6 +110,6 @@
     1. G(m, k) has &#x03B1; = m+k &#x2192; &#x221E; (Chv&#xE1;tal&#x2013;Erd&#x151;s fails)   2. Static longest-path rules fail at n &#x2248; 18 (P&#xF3;sa rotation required)
   </text>
   <text x="38" y="496" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#9f1239">
-    3. Split fixed-matching wall SOLVED via P&#xF3;sa gap-counting (@jakobschw17) &#x2192; extended here to {K&#x2082;+P&#x2083;, K&#x2082;+K&#x2083;}-free &amp; chordal (P&#x2083;+K&#x2083;)-free
+    3. Split wall SOLVED (@jakobschw17) &#x2192; extended to {K&#x2082;+P&#x2083;, K&#x2082;+K&#x2083;}-free [3c], chordal (P&#x2083;+K&#x2083;)-free [3e] &amp; no Indep-X for k &#x2264; 5 [5j&#x2013;5k]
   </text>
 </svg>

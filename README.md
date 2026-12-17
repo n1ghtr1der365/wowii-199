@@ -1,7 +1,8 @@
 # WOWII Conjecture 199 — Partial Proofs, Lean 4 Formalizations & Obstructions
 
 [![Status](https://img.shields.io/badge/Conjecture%20Status-Open%20(Partial%20Progress)-orange)](#conjecture-landscape)
-[![Lean 4](https://img.shields.io/badge/Lean%204-4%2C060%20lines%20%7C%200%20sorry-brightgreen)](#formally-verified-in-lean-4)
+[![Lean 4](https://img.shields.io/badge/Lean%204-4%2C069%20lines%20%7C%200%20sorry-brightgreen)](#1-formally-verified-in-lean-4-zero-sorry-zero-axiom)
+[![Pure Human](https://img.shields.io/badge/k%20%E2%88%88%20%7B3%2C4%2C5%7D-No%20Indep--X%20(Thm%205j)-blueviolet)](#2-additional-mathematical-results-pure-human--computer-assisted)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-blue.svg)](LICENSE)
 
 > **Conjecture (Written on the Wall II, #199 — `GraphConjecture199.lean`, status: Open):**
@@ -11,7 +12,7 @@
 
 Here $\mathrm{tree}(G)$ is the maximum number of vertices in an induced subtree of $G$, and $\kappa(G)$ is the vertex connectivity of $G$. The inequality is sharp for every $k \ge 1$ on $K_{k, k+1}$ (traceable, $\mathrm{tree} - 2 = \kappa$) and fails by $1$ on $K_{k, k+2}$ (non-traceable, $\mathrm{tree} - 2 = \kappa + 1$).
 
-**This repository documents our verified partial results on WOWII #199** — including **4,060 lines of zero-`sorry` Lean 4 proofs** for all $k \ge 1$ — together with an honest map of **what did not work and where we hit a wall**, so future researchers can build directly on what is proved without repeating dead ends.
+**This repository documents our verified partial results on WOWII #199** — including **4,069 lines of zero-`sorry` Lean 4 proofs** for all $k \ge 1$, new all-$k$ graph-class theorems, and a **pure-human elimination of Independent-$X$ counterexamples for $\kappa \in \{3, 4, 5\}$** (plus a break into non-independent $X$ for chordal graphs) — together with an honest map of **what did not work and where we hit a wall**, so future researchers can build directly on what is proved without repeating dead ends.
 
 ---
 
@@ -20,10 +21,11 @@ Here $\mathrm{tree}(G)$ is the maximum number of vertices in an induced subtree 
 ![WOWII Conjecture 199 Landscape](assets/conjecture_landscape.svg)
 
 Any counterexample to WOWII #199 must simultaneously have:
-- $\kappa(G) \ge 3$ and $|V(G)| \ge 11$ (exhaustive SAT-verified up to $n = 10$),
-- **both** an induced claw $K_{1,3}$ **and** an induced path $P_4$,
-- scattering number $s(G) \le 1$, i.e., $c(G - S) \le |S| + 1$ for every vertex cut $S$,
-- a spanning tree $T$ with maximum degree $\Delta(T) \le 3$.
+- **1-toughness**, **$\kappa(G) \ge 4$**, and **$|V(G)| \ge 11$** (exhaustive SAT-verified up to $n = 10$; $\kappa \le 3$ closed by Torcivia in Lean 4),
+- **non-planar** and **non-projective-planar**, **non-cocomparability**, and **non-bipartite**,
+- induced copies of **$K_{1,3}$** (claw), **$P_4$**, and **$K_2 + H_3$** ($H_3 \in \{P_3, K_3\}$) — and if chordal, an induced **$P_3 + K_3$**,
+- scattering number $s(G) \le 1$, i.e., $c(G - S) \le |S| + 1$ for every vertex cut $S$ (Lean 4-verified), and a spanning tree $T$ with $\Delta(T) \le 3$,
+- for **$\kappa \in \{4, 5\}$**: a **non-independent** Pósa-reachable endpoint set $X$ (Theorem 5j) — and if chordal, an **induced $P_3$ inside $G[X]$** (Corollary 5k).
 
 ---
 
@@ -37,7 +39,7 @@ All Lean 4 files match the exact definitions (`largestInducedTreeSize`, `vertexC
 | :--- | :--- | :--- | :---: | :--- |
 | **Theorem 2c — Full Scattering Bound** $c(G - S) \le \|S\| + 1$ | **All $k \ge 1$, all vertex cuts $S$** | [`GraphConjecture199Scattering.lean`](GraphConjecture199Scattering.lean) | 2,589 | `scattering_bound` |
 | **Theorem 3b — All Cographs ($P_4$-Free Graphs)** | **All $k \ge 1$** (subsumes $\kappa = 1$) | [`GraphConjecture199Cographs.lean`](GraphConjecture199Cographs.lean) | 1,074 | `conjecture199_of_p4_free` |
-| **Theorem 1 (Core) & Tree Helpers** ($\mathrm{tree} \le 3 \implies \alpha \le 2$) | All connected $\mathrm{tree}(G) \le 3$ | [`GraphConjecture199Partial.lean`](GraphConjecture199Partial.lean) | 397 | `no_indep_three_of_largestInducedTreeSize_le_three` |
+| **Theorem 1 (Core) & Tree Helpers** ($\mathrm{tree} \le 3 \implies \alpha \le 2$) | All connected $\mathrm{tree}(G) \le 3$ | [`GraphConjecture199Partial.lean`](GraphConjecture199Partial.lean) | 406 | `no_indep_three_of_largestInducedTreeSize_le_three` |
 
 #### Highlight: Why Theorem 2c Works Uniformly for All $k \ge 1$
 
@@ -51,7 +53,7 @@ A necessary condition for traceability is $c(G - S) \le |S| + 1$ for every verte
 
 Combined with Win's Theorem (1989), Theorem 2c immediately yields **Corollary 2f**: every WOWII #199 graph has a **spanning tree with $\Delta(T) \le 3$**. Combined with Seinsche's theorem, it yields **Theorem 3b** (all cographs are traceable — formalized end-to-end in [`GraphConjecture199Cographs.lean`](GraphConjecture199Cographs.lean)).
 
-### 2. Additional Mathematical Results (Informal / Computer-Assisted)
+### 2. Additional Mathematical Results (Pure Human & Computer-Assisted)
 
 | Result | Scope | Method | Reference |
 | :--- | :--- | :--- | :--- |
@@ -109,8 +111,9 @@ lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture199Cographs
 ```
 
 ### Python Verification Scripts (Python 3.10+)
-- [`verify_k2_complete.py`](verify_k2_complete.py) & [`verify_k2_degeneracies.py`](verify_k2_degeneracies.py) — Finite-core SAT verification for Theorem 4 ($\kappa = 2$, requires `python-sat`).
-- [`cegar_sat.py`](cegar_sat.py) — CEGAR-SAT exhaustive search ($n \le 10$ general; $n \le 13$ single-vertex $C$).
+- [`verify_k2_degeneracies.py`](verify_k2_degeneracies.py) — Zero-dependency pure-Python exhaustive verifier of **all 4,104** Case A (216) & Case B (3,888) degenerate and non-degenerate configurations for Theorem 4 ($\kappa = 2$): **4,104 / 4,104 UNSAT**.
+- [`verify_k2_h3_free.py`](verify_k2_h3_free.py) & [`verify_chordal_p3k3_free.py`](verify_chordal_p3k3_free.py) — Zero-dependency verifiers for Theorem 3c (**785 / 785** valid graphs) and Theorem 3e (**1,644 / 1,644** valid chordal graphs).
+- [`verify_k2_complete.py`](verify_k2_complete.py) & [`cegar_sat.py`](cegar_sat.py) — Finite-core SAT verification for $\kappa = 2$ and CEGAR-SAT exhaustive search ($n \le 10$ general; $n \le 13$ single-vertex $C$; requires `python-sat`).
 - [`probe_wowii199.py`](probe_wowii199.py), [`search_mnt.py`](search_mnt.py), [`test_split_and_alpha.py`](test_split_and_alpha.py), [`hunt_blowup.py`](hunt_blowup.py), [`analyze_k3_trees.py`](analyze_k3_trees.py), [`probe_k3_structure.py`](probe_k3_structure.py) — Exact induced-tree / traceability solvers, counterexample hunters, and structural probes.
 
 ---
@@ -125,7 +128,7 @@ lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture199Cographs
 │   └── gmk_obstruction.svg            # G(3, 2) unbounded-alpha obstruction
 ├── GraphConjecture199Scattering.lean  # Lean 4 proof of Theorem 2c (2,589 lines, 0 sorry)
 ├── GraphConjecture199Cographs.lean    # Lean 4 proof of Theorem 3b (1,074 lines, 0 sorry)
-├── GraphConjecture199Partial.lean     # Lean 4 tree helpers & Theorem 1 core (397 lines, 0 sorry)
+├── GraphConjecture199Partial.lean     # Lean 4 tree helpers & Theorem 1 core (406 lines, 0 sorry)
 ├── PROOFS.md                          # Complete mathematical proofs & k = 3 partial reductions
 ├── RESULTS.md                         # Experimental & SAT verification logs
 ├── PLAN.md                            # Open directions for general k
@@ -137,7 +140,7 @@ lake build FormalConjectures.WrittenOnTheWallII.GraphConjecture199Cographs
 
 ## Acknowledgements & Related Work
 
-**Theorems 3c & 3e** (all $\{K_2 + P_3,\, K_2 + K_3\}$-free / $2K_2$-free graphs and all chordal $(P_3 + K_3)$-free graphs, all $k \ge 1$) and **Proposition 5d** (general-$k$ saturated-gap overlap & portal-locking) build directly on two key works:
+**Theorems 3c & 3e** (all $\{K_2 + P_3,\, K_2 + K_3\}$-free / $2K_2$-free graphs and all chordal $(P_3 + K_3)$-free graphs, all $k \ge 1$) and **Propositions 5d–5h, Theorems 5g, 5i, 5j & Corollary 5k** (general-$k$ gap/row/Type-HIT bounds, the pure-human elimination of Independent-$X$ counterexamples for $\kappa \in \{3, 4, 5\}$, and the chordal non-$P_3$-free $G[X]$ theorem) build directly on two key works:
 
 - **[@jakobschw17](https://github.com/jakobschw17) — [`jakobschw17/wowii-199-split`](https://github.com/jakobschw17/wowii-199-split)** *(CC BY-NC-SA 4.0)*:
   Proved and Lean 4-verified WOWII Conjecture 199 for **all split graphs of every connectivity $k \ge 1$**, breaking through Wall 3 via the uniform Pósa-rotation gap-counting inequality ($k|X| \le k(|X|-1) + h$) and a polynomial-time cycle-absorption algorithm (`split_path.py`). Our Theorem 3c and Proposition 5d directly extend `@jakobschw17`'s gap-counting argument and reuse the same cycle-absorption mechanism in [`verify_k2_h3_free.py`](verify_k2_h3_free.py).
