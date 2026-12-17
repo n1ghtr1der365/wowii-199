@@ -310,6 +310,31 @@ rearranging to the claimed bound.
 $$15 \le \sum_{v \in A} |L_{s_0} \cap A_v| = e(A, L_{s_0}) \le 3|L_{s_0}| + \sum_{x \in L_{s_0}} \sigma_x \le 12 + 1 = 13,$$
 contradiction. Since at least one non-singleton gap must touch $C_1$ (Proposition 5e(3)) and $\sum_{s \in B} e_s \le 1$ (Theorem 5g), there is a unique non-singleton gap $B_s$ in $G$, with $e_s = 1$, $|V(Q)| = 2$, and $\sum_{x \in X} \sigma_x = 0$. For this $B_s$, Proposition 5f(2) on the min-distance vertex $s_0 = z_1 \in B$ gives $|N(s_0) \cap A_u| \ge 3|R_{\mathrm{int}}| - 1$; since $|N(s_0) \cap X| \le 4$, this forces $|R_{\mathrm{int}}| = 1$ ($s_0 \sim p_1, p_2$) and $e(A_u, s_0) \ge 2$. Any singleton $s_1 \in N(C_1)$ other than $s_0$ would satisfy $e(A_u, s_1) \ge 2$ (Theorem 5g(3)), pushing $R(u) \ge e(A_u, s_1) + e(A_u, s_0) + e_s \ge 2 + 2 + 1 = 5 > 4$, so $N(C_1) \subseteq B_s \cup \{s_0\}$. $\square$
 
+**Theorem 5j (No Independent-$X$ Counterexample for $\kappa \in \{3, 4, 5\}$ — Complete Pure-Human Proof).** Let $G$ be a non-traceable graph with $\kappa(G) = k \in \{3, 4, 5\}$ and $\mathrm{tree}(G) \le k + 2$, and let $P \cup C_1 \cup \dots \cup C_r$ ($r \ge 1$) be a minimum-cycle spanning cover from $G + z$. Then the Pósa-reachable endpoint set $X$ of $P$ **cannot be independent**.
+
+**Proof.** Suppose for contradiction that $X$ is independent. We first establish two general-$k$ facts (holding for all $k \ge 3$):
+
+1. *(Zero-Deficit Singleton Overlap)* For every $u \in A$ ($|A_u| = k + 1$) and every singleton gap $s' \in B$ with $e_{s'} = 0$ (so $|L_{s'}| = k$, where $L_{s'} := N(s') \cap X$), we have **$e(A_u, s') \ge \lceil (k + 1)/2 \rceil$**.
+   *Proof:* If $e(A_u, s') = 0$, then $u \not\sim s'$ (else $\{u, s'\} \cup A_u \cup L_{s'}$ is an induced double-star of order $2k + 3 > k + 2$), so $S_u = \{u\} \cup A_u$ and $S_{s'} = \{s'\} \cup L_{s'}$ are vertex-disjoint and anticomplete, contradicting Proposition 2e: $(k + 1) + k \le 2k$. Thus $m := |A_u \cap L_{s'}| \ge 1$. If $u \sim s'$, $\{u, s'\} \cup (A_u \triangle L_{s'})$ has order $2k + 3 - 2m \le k + 2 \implies 2m \ge k + 1$; if $u \not\sim s'$, picking $x \in A_u \cap L_{s'}$ gives $\{u, x, s'\} \cup (A_u \triangle L_{s'})$ of order $2k + 4 - 2m \le k + 2 \implies 2m \ge k + 2$.
+
+2. *(Vertex-Cut Barrier $S^*$)* Let $X_A := \bigcup_{v \in A} A_v$, $B_{\mathrm{touch}} := \{s \in B : e(X_A, s) \ge 1\}$, and $S^* := \bigcup_{s \in B_{\mathrm{touch}}} \mathrm{portals}(s)$. Then **$N_G(A \cup X_A) \subseteq S^*$**, so $S^*$ separates $A \cup X_A$ from $V(C_1)$ and $k$-connectivity forces **$|S^*| \ge k$**.
+   *Proof:* No $x \in X_A$ sees $X \setminus X_A$ ($X$ independent), $V(C_1)$ ($X$ misses $C_1$), gap interiors (miss $X$), or portals of $B \setminus B_{\mathrm{touch}}$ (by definition of $B_{\mathrm{touch}}$). No $u \in A$ sees $X \setminus X_A$ (by definition of $X_A$), $V(C_1)$ or gap interiors (any vertex missing $X$ creates $K_{1, k+2}$ with $\{u\} \cup A_u$), portals of non-singletons in $B \setminus B_{\mathrm{touch}}$ (Proposition 5f(1)), or singletons $s \in B \setminus B_{\mathrm{touch}}$ (else $\{u, s\} \cup A_u \cup L_s$ is an induced double-star of order $2k + 3 - e_s \le k + 2 \implies e_s \ge k + 1$, impossible since $e_s \le k$).
+
+Now we eliminate $k = 3, 4, 5$ in turn (fixing any $u \in A$ and writing $R(u) := \sum_{s \in B} (e(A_u, s) + e_s)$):
+
+- **$k = 3$ ($a \in \{3, 4\}$ by Prop 5e(1); zero Type HIT non-singletons by Thm 5i(1)):**
+  - If $a = 4$: $R(u) = 0$, so every $s \in B_{\mathrm{touch}}$ must have $e_s = 0$ and $e(A_u, s) = 0$, impossible by (1) and Prop 5h; hence $|S^*| = 0 < 3$.
+  - If $a = 3$: $e_s = 0$ everywhere and $R(u) \le 2$; each singleton in $B_{\mathrm{touch}}$ contributes $\ge 2$ by (1), so $|B_{\mathrm{touch}}| \le 1$ and $|S^*| \le 1 < 3$.
+
+- **$k = 4$ ($a \in \{4, 5\}$ by Thm 5g):**
+  - If $a = 5$: By Theorem 5i(2), $d_G(x) = 4$ for all $x \in X$, and there is a unique non-singleton gap $B_s$ (Type MISS, $e_s = 1$, $|L_s| = 3$), with all other gaps in $B$ being zero-deficit singletons. Any $y \in L_s$ has $0$ neighbors in $A$ and $1$ in $B_s$, hence $3$ distinct zero-deficit singleton neighbors $s_1, s_2, s_3 \in B \setminus \{B_s\}$. By (1), each $s_i$ has $e(A_u, s_i) \ge 3$, giving $R(u) \ge 3 + 3 + 3 + 1 = 10 > 4$, contradiction.
+  - If $a = 4$: $e_s = 0$ everywhere and $R(u) \le 6$. By (1) and Prop 5h, every $s \in B_{\mathrm{touch}}$ contributes $\ge 3$ to $R(u)$, so $|B_{\mathrm{touch}}| \le 2$. Since $|S^*| \ge 4$ by (2) and each gap has at most $2$ portals, $B_{\mathrm{touch}}$ must consist of two Type HIT non-singleton gaps $B_1, B_2$. By Theorem 5i(1), every $x \in L_{B_1}$ ($4$ vertices) has $3$ neighbors in $A$, $1$ in $B_1$, and $0$ in $B_2$, and symmetrically for $L_{B_2}$. Thus $L_{B_1} \cap L_{B_2} = \emptyset$, forcing $20 = \sum_{v \in A} |A_v| = \sum_{x \in X_A} m_A(x) \ge 4(3) + 4(3) = 24$, contradiction.
+
+- **$k = 5$ ($a \in \{5, 6, 7\}$ by Prop 5e(1), since $3(a - 1) + R(u) \le 20$):**
+  - If $a = 7$ ($R(u) \le 2$): No $e_s = 0$ gap lies in $B_{\mathrm{touch}}$ (by (1) and Prop 5h, they contribute $\ge 3$ or $\ge 4$ to $R(u)$). Thus every $s \in B_{\mathrm{touch}}$ has $e_s \ge 1$, giving $|B_{\mathrm{touch}}| \le \sum_{s \in B_{\mathrm{touch}}} e_s \le R(u) \le 2$, so $|S^*| \le 2|B_{\mathrm{touch}}| \le 4 < 5$.
+  - If $a = 6$ ($R(u) \le 5$, $\sum_{s \in B} e_s \le 1$): By Theorem 5i(1), zero Type HIT non-singletons exist ($3(6) > 15$ for $e_1 = 0$; $2(6) > 10$ for $e_1 = 1$). Thus $B_{\mathrm{touch}}$ consists only of singletons: at most one with $e_s = 1$ (contributing $\ge 1$) and at most one with $e_s = 0$ (contributing $\ge 3$ by (1)), giving $|S^*| = |B_{\mathrm{touch}}| \le 2 < 5$.
+  - If $a = 5$ ($R(u) \le 8$, $e_s = 0$ everywhere): Let $n_1$ (resp. $n_2$) be the number of singletons (resp. Type HIT non-singletons) in $B_{\mathrm{touch}}$. By (1) and Prop 5h, $3 n_1 + 4 n_2 \le R(u) \le 8$, whence $|S^*| = n_1 + 2 n_2 \le 4 < 5$. $\square$
+
 ---
 
 ## 6. Partial Progress on the $\kappa(G) = 3$ Case *(Incomplete — Open)*
